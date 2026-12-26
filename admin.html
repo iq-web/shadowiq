@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p7IIs4rvBFWMuQ6eAx4agsgf3h+U8Iu/roJKhUMgNqc=' 'sha256-SnIeeUz0PeOGyGKE97uRbTnE1r6H5BjAYE060Iv0Qaw=' 'sha256-3+jpeztbCUBOB3UVbZwFczbYeUzqyDY71cP7cVfAD8w=' 'sha256-/d/eXeuw7jydoS6U/KfEJcBoKIR7WBT0TniF1IgLVx8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BjjgTr2EI9LfTxeKl9ItIq7tts7tQ04TqWUHimCa3Uk=' 'sha256-1d+nLrs4Wz+f0Ag6/hDFVFj/lUAuUx2MdQKl02vsl6Y=' 'sha256-3+jpeztbCUBOB3UVbZwFczbYeUzqyDY71cP7cVfAD8w=' 'sha256-/d/eXeuw7jydoS6U/KfEJcBoKIR7WBT0TniF1IgLVx8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src 'self' https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شادو | إدارة المنيو</title>
 <meta name="robots" content="noindex">
@@ -625,8 +625,9 @@ async function newer(ver) {
   return (await r.json())[0] || null;
 }
 const money = n => Number(n || 0).toLocaleString('en-US');
-const hasPic = i => !!i.photo;
-const picOf = (i, w = 560) => i.photo.startsWith('data:') ? i.photo : PHOTOS + (w <= 480 ? i.photo.replace('.', '-s.') : i.photo);
+let artOf = null, artTo = null; // drawings for dishes that have no photo yet: only the menu has them
+const hasPic = i => !!(i.photo || artOf?.(i));
+const picOf = (i, w = 560) => !i.photo ? 'art:' + artOf(i) : i.photo.startsWith('data:') ? i.photo : PHOTOS + (w <= 480 ? i.photo.replace('.', '-s.') : i.photo);
 const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 function within(from, to, now = new Date()) { if (!from || !to || from === to) return true; const t = now.getHours() * 60 + now.getMinutes(), a = mins(from), b = mins(to); return a < b ? t >= a && t < b : t >= a || t < b; }
 const clock = t => { let [h, m] = t.split(':').map(Number); const w = !h ? 'بالليل' : h < 5 ? 'الفجر' : h < 12 ? 'الصبح' : h < 15 ? 'الظهر' : h < 18 ? 'العصر' : 'بالليل'; h = h % 12 || 12; return `${h}${m ? ':' + String(m).padStart(2, '0') : ''} ${w}`; };
@@ -670,18 +671,20 @@ const price = n => h('span', {class: 'p'}, money(n));
 /* ---------- photos ---------- */
 // "loading" goes before "src", or the browser would fetch every photo at once
 const picture = (src, cls, lazy = true) => h('img', {class: cls, alt: '', decoding: 'async', loading: lazy ? 'lazy' : 'eager', draggable: 'false', src});
+const drawing = (i, cls) => h('img', {class: cls, alt: '', decoding: 'async', draggable: 'false', 'data-art': artOf(i)}); // gets its address from artTo, once it is there
 // a photo set in a thick glass block: the edge bends an outer copy, the inner one is always the whole photo
 function photo(i, w = 560, lazy = true) {
   const box = h('span', {class: 'ph'}), none = () => { box.className = 'ph none'; box.replaceChildren(eyesSvg('')); };
   if (!i || !hasPic(i)) { none(); return box; }
-  const src = picOf(i, w), m = picture(src, 'm', lazy);
+  const src = picOf(i, w), m = i.photo ? picture(src, 'm', lazy) : drawing(i, 'm');
   m.onload = () => box.classList.add('ok'); m.onerror = none;
-  box.append(picture(src, 'e', lazy), m, h('i'));
+  if (i.photo) box.append(picture(src, 'e', lazy)); else { box.classList.add('cut'); artTo(m, artOf(i)); }
+  box.append(m, h('i'));
   return box;
 }
 function thumb(i, w = 160) {
   const box = h('span', {class: 'th'});
-  if (i && hasPic(i)) { const m = picture(picOf(i, w), ''); m.onerror = () => box.replaceChildren(eyesSvg('')); box.append(m); } else box.append(eyesSvg(''));
+  if (i && hasPic(i)) { const m = i.photo ? picture(picOf(i, w), '') : drawing(i, ''); m.onerror = () => box.replaceChildren(eyesSvg('')); if (!i.photo) { box.classList.add('cut'); artTo(m, artOf(i)); } box.append(m); } else box.append(eyesSvg(''));
   return box;
 }
 // everything inside an offer, every photo whole: a big one, and the others in a column beside it

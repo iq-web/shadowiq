@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p7IIs4rvBFWMuQ6eAx4agsgf3h+U8Iu/roJKhUMgNqc=' 'sha256-SnIeeUz0PeOGyGKE97uRbTnE1r6H5BjAYE060Iv0Qaw=' 'sha256-dZgN2FbhyaTOGqkq6KWSFYCNB5DQQYtTvqk4QQ1ybA8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BjjgTr2EI9LfTxeKl9ItIq7tts7tQ04TqWUHimCa3Uk=' 'sha256-1d+nLrs4Wz+f0Ag6/hDFVFj/lUAuUx2MdQKl02vsl6Y=' 'sha256-QJPa7KN7MDCxOJIMD6+EW8yb1GmCwpl1xMkQbscCtk0=' 'sha256-fIDCu+9qi2CLGUalYyImTU6/3qzT8a0HfTagiToJdu8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src 'self' https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شادو | المنيو</title>
 <meta name="description" content="منيو شادو گيمنگ كافيه. اختار، ودز طلبك بالواتساب، ويجيك لمكانك.">
@@ -457,6 +457,179 @@ main{position:relative;z-index:1}
 @media (max-width:350px){.rw{grid-template-columns:5.75rem minmax(0,1fr) auto;gap:.75rem}.fr .buyer{left:.5625rem;bottom:.5625rem}.where{padding:0 .6875rem}.tray.on{width:6.75rem;margin-inline-start:.375rem}.cats{padding-inline:.625rem}.cats button{padding:0 3px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 </style>
+<style>
+/* a drawing of a dish: whole, on dark glass where a photo would be, and standing free in its place */
+.ph.cut{background:radial-gradient(80% 70% at 50% 34%,#24477c,#101d33 62%,#0a1220)}
+.ph.cut .e{display:none}
+.ph.cut .m{object-fit:contain;box-shadow:none;border-radius:0;opacity:0;transition:opacity .4s}
+.ph.cut.ok .m{opacity:1}
+.th.cut{background:radial-gradient(80% 70% at 50% 34%,#2b5490,#101d33 70%)}.th.cut img{object-fit:contain;padding:9%}
+.fly[data-art]{object-fit:contain;box-shadow:none}
+.sc .ph.cut{background:none;overflow:visible;border-radius:0;animation:none}
+.sc .ph.cut::before,.sc .ph.cut::after,.sc .ph.cut i{display:none}
+.sc .ph.cut .m{inset:0;width:100%;height:100%;object-position:50% 100%}
+.sc .out .ph.cut{filter:grayscale(1) brightness(.6)}
+.sc{position:relative}
+.sc:not(.near) *,.sc:not(.near) *::before,.sc:not(.near) *::after{animation-play-state:paused!important}
+.s-food{--glow:rgba(255,120,40,.2)}.s-hot{--glow:rgba(255,166,84,.16)}.s-sweet{--glow:rgba(255,186,96,.16)}.s-shake{--glow:rgba(255,80,160,.16)}.s-hookah{--glow:rgba(90,110,255,.2)}
+
+/* shelves, for everything that stands in a case */
+.case{max-width:41.25rem;margin:0 auto;margin-inline:-.5rem;padding:1.375rem .75rem .75rem;border-radius:1.75rem;overflow:hidden;isolation:isolate;box-shadow:inset 0 1.500px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(214,236,255,.12),0 40px 70px -30px #000}
+.set{display:flex;justify-content:center;align-items:stretch;gap:.5625rem}
+.set .tile{flex:0 0 calc((100% - (var(--n) - 1)*.5625rem)/var(--n))}
+.set .fr{isolation:isolate}
+.set .fr::before{content:'';position:absolute;z-index:-1;inset:6% -12% 0;background:radial-gradient(50% 50% at 50% 56%,rgba(var(--c),.38),transparent);pointer-events:none}
+.set .see-in{transition:none}
+
+/* food: under the lamps, on the grill */
+.pass{padding-top:4.25rem;margin-inline:-.375rem}
+.lamps{position:absolute;inset:0 0 auto;height:4.25rem;display:flex;justify-content:space-around;pointer-events:none}
+.lamps::before{content:'';position:absolute;inset:0 -.5rem auto;height:.5rem;border-radius:.25rem;background:linear-gradient(180deg,#8592a4,#2b3340 55%,#0e1218);box-shadow:0 8px 14px -4px #000}
+.lamps span{position:relative;width:5rem;height:3.25rem;margin-top:.5rem;background:linear-gradient(180deg,#0f1319 0 .625rem,transparent .625rem) 50% 0/.1875rem 100% no-repeat}
+.lamps span::before{content:'';position:absolute;inset:.5rem 0 0;clip-path:polygon(38% 0,62% 0,68% 22%,100% 88%,100% 100%,0 100%,0 88%,32% 22%);background:linear-gradient(100deg,#12161d,#8f9cad 36%,#2a313c 60%,#0f1319)}
+.lamps span::after{content:'';position:absolute;z-index:-1;left:50%;top:88%;width:15rem;height:19rem;margin-left:-7.5rem;background:radial-gradient(8.5% 3% at 50% 1%,#fff1cf,rgba(255,190,96,.9) 60%,transparent),radial-gradient(50% 100% at 50% 0,rgba(255,160,66,.42),rgba(255,130,40,.10) 55%,transparent 74%);clip-path:polygon(39% 0,61% 0,104% 100%,-4% 100%);opacity:0}
+.sc.opened .lamps span::after{opacity:1;animation:lampon .9s backwards}
+.lamps span:nth-child(2)::after{animation-delay:.25s!important}.lamps span:nth-child(3)::after{animation-delay:.5s!important}.lamps span:nth-child(4)::after{animation-delay:.7s!important}
+@keyframes lampon{0%,18%,30%{opacity:0}10%,24%{opacity:.7}40%{opacity:.4}100%{opacity:1}}
+.grate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem .875rem}
+.cl{display:flex;flex-direction:column;min-width:0}
+.cl h3{font-weight:700;font-size:var(--f3);line-height:1.3;margin-top:.875rem}
+.cl p{font-size:var(--f1);line-height:1.5;color:var(--dim)}
+.bp{display:flex;align-items:center;justify-content:space-between;gap:.375rem;margin-top:auto;padding-top:.25rem;min-height:3.625rem}
+.bp .p,.szl .p{color:var(--core)}
+.stand{position:relative}
+.pass .stand{padding:0 6% .5rem}
+.pass .stand::after{content:'';position:absolute;inset:auto -.4375rem 0;height:.6875rem;border-radius:2px;background:repeating-linear-gradient(90deg,#aab5c4 0 1px,#5a6677 1px 4px,#12161d 4px 9px);box-shadow:0 -1px 0 rgba(255,255,255,.25),0 5px 10px -1px rgba(255,96,16,.6)}
+.pass .stand::before{content:'';position:absolute;inset:auto -.4375rem -2.25rem;height:3.5rem;background:radial-gradient(60% 50% at 50% 42%,rgba(255,96,16,.85),rgba(255,70,0,.28) 55%,transparent);animation:ember 3s ease-in-out infinite alternate}
+.cl:nth-child(3n+2) .stand::before{animation-delay:-1.400s}
+@keyframes ember{from{opacity:.42}to{opacity:.9}}
+.many{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:center;gap:0 1rem}
+.many h3{font-weight:800;font-size:var(--f5);margin:0 0 .25rem}
+.szl{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:3.75rem;border-top:1px solid var(--line);font:500 var(--f2)/1.2 var(--d);color:var(--dim)}
+.szl .p{font-size:var(--f3);margin-top:2px}
+.szl .add{width:3rem;height:3rem}.szl .step{height:2.75rem}.szl .step button{width:2.25rem;height:2.75rem}
+
+/* hot drinks: steam over a wooden counter */
+.cafe .stand{padding:.5rem 11% .375rem}
+.cafe .stand::after{content:'';position:absolute;inset:auto -.4375rem 0;height:.875rem;border-radius:3px;background:linear-gradient(180deg,rgba(255,220,170,.5),transparent 2px),repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 1px,transparent 1px 7px,rgba(255,220,180,.05) 7px 8px,transparent 8px 19px),linear-gradient(180deg,#9a6238,#5b351b 60%,#2c180b);box-shadow:0 14px 20px -8px #000}
+.cafe .stand .shot,.pass .stand .shot{position:relative;z-index:1}
+.cafe .stand::before{content:'';position:absolute;inset:-6% -4% 0;background:radial-gradient(50% 50% at 50% 60%,rgba(255,176,96,.24),transparent)}
+.cafe .stand .shot{margin-bottom:-.125rem}
+.steam{position:absolute;z-index:2;left:50%;top:0;width:3.5rem;height:46%;margin-left:-1.75rem;pointer-events:none}
+.steam i{position:absolute;bottom:0;left:33%;width:1.125rem;height:3.5rem;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(255,246,232,.5),transparent);opacity:0;animation:steam 3.600s linear infinite}
+.steam i:nth-child(2){left:8%;animation-delay:-1.200s}.steam i:nth-child(3){left:60%;animation-delay:-2.400s}
+@keyframes steam{0%{opacity:0;transform:translate(0,30%) scale(.6,.5) skewX(6deg)}25%{opacity:.85}60%{transform:translate(.25rem,-46%) scale(1,1.1) skewX(-10deg)}100%{opacity:0;transform:translate(-.25rem,-120%) scale(1.7,1.5) skewX(12deg)}}
+
+/* milk shake: a counter with light under the glasses */
+.milk{background:radial-gradient(70% 34% at 14% 6%,rgba(255,92,170,.34),transparent),radial-gradient(70% 40% at 92% 60%,rgba(64,150,255,.34),transparent),linear-gradient(180deg,#1f1230,#120d22 50%,#0a1024)}
+.milk .edge{height:.8125rem;border-radius:.5rem;background:linear-gradient(180deg,rgba(255,255,255,.95) 0 2px,transparent 3px),linear-gradient(90deg,#ff5fae,#b77bff 50%,#4aa3ff);box-shadow:0 0 16px 2px rgba(255,100,190,.6),0 10px 30px 4px rgba(90,130,255,.4)}
+.halo_{position:absolute;z-index:-1;left:50%;top:1.125rem;width:min(84%,24rem);height:7.5rem;transform:translateX(-50%);border-radius:50% 50% 0 0/100% 100% 0 0;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);border:.25rem solid #ffd0e8;border-bottom:0;box-shadow:0 0 14px 2px #ff5fae,inset 0 0 14px 2px #ff5fae,0 0 50px 8px rgba(255,95,174,.35);opacity:.12}
+.opened .halo_{opacity:.9;animation:neon 1.300s backwards}
+@keyframes neon{0%,14%,22%,34%{opacity:.1}8%,18%,28%{opacity:.9}48%{opacity:.45}100%{opacity:.9}}
+
+/* mocktail: a dark bar and an arch of light */
+.neon{background:radial-gradient(90% 40% at 50% 0,rgba(110,60,255,.36),transparent),linear-gradient(180deg,#130d2e,#0a0a1c 60%,#05060e)}
+.neon .edge{height:1.125rem;border-radius:3px;background:linear-gradient(180deg,rgba(214,226,255,.85) 0 1.500px,rgba(120,110,230,.5) 2px,#15142e 70%,#07070f);box-shadow:0 14px 26px -6px #000}
+.neon .set .fr::before{inset:0 -16% -7%;background:radial-gradient(46% 46% at 50% 50%,rgba(var(--c),.55),transparent),radial-gradient(50% 9% at 50% 91%,rgba(var(--c),.8),transparent)}
+.arch{position:absolute;z-index:-1;left:50%;top:1.125rem;width:min(82%,26rem);height:7.75rem;transform:translateX(-50%);border-radius:50% 50% 0 0/92% 92% 0 0;border:.1875rem solid #e6dcff;border-bottom:0;box-shadow:0 0 14px 2px #7a4dff,inset 0 0 14px 2px #7a4dff;opacity:.14;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.arch::after{content:'';position:absolute;inset:.75rem .75rem 0;border-radius:inherit;border:2px solid #bfe0ff;border-bottom:0;box-shadow:0 0 12px 1px #2f8bff,inset 0 0 12px 1px #2f8bff}
+.opened .arch{opacity:.95;animation:neon 1.500s .2s backwards}
+
+/* sweets: a warm glass case, its glass goes up */
+.vit{padding-top:2.125rem;border-radius:3.5rem 3.5rem 1.375rem 1.375rem;background:radial-gradient(110% 16rem at 50% 0,rgba(255,214,140,.55),rgba(210,130,50,.16) 58%,transparent),linear-gradient(180deg,#3c2512,#21140a 50%,#140c06);box-shadow:inset 0 0 0 .3125rem #7d5a30,inset 0 0 0 .375rem rgba(255,228,170,.55),inset 0 1.500px 0 rgba(255,240,210,.9),0 40px 70px -30px #000}
+.vit::before{content:'';position:absolute;top:.75rem;left:18%;right:18%;height:3px;border-radius:3px;background:#fff6df;box-shadow:0 0 10px 2px #ffd48a,0 0 30px 8px rgba(255,190,96,.55)}
+.vit .edge{height:.6875rem;background:linear-gradient(180deg,rgba(255,250,236,.95) 0 1.500px,rgba(255,226,170,.42) 2px 60%,rgba(255,206,130,.75));box-shadow:0 12px 20px -6px rgba(20,8,0,.95),0 3px 14px rgba(255,190,96,.35)}
+.vit .bar button{background:linear-gradient(180deg,rgba(176,122,58,.85),rgba(74,44,18,.92))}
+.vit .bar button,.vit .tile .p{color:#ffe9c4}
+.lid{--g:3.2rem;--tint:linear-gradient(120deg,rgba(255,236,200,.34),rgba(80,56,30,.62) 34%,rgba(40,26,14,.74) 62%,rgba(255,236,200,.30));position:absolute;inset:0;z-index:6;pointer-events:none;transition:transform 1.300s cubic-bezier(.6,.02,.2,1),visibility 0s 1.300s}
+.lid .sweep{position:absolute;inset:0;background:linear-gradient(112deg,transparent 22%,rgba(255,255,255,.2) 30%,rgba(255,255,255,.06) 40%,transparent 41%)}
+.lid .h{position:absolute;left:50%;bottom:1.25rem;width:7rem;height:.6875rem;margin-left:-3.5rem;border-radius:.5rem;background:linear-gradient(180deg,#fff0cf,#a87c40 45%,#ffe6b4 60%,#7a5524);box-shadow:0 8px 16px rgba(0,0,0,.6)}
+.opened .lid{transform:translateY(-103%);visibility:hidden}
+
+/* juice: a stall with an awning, the glasses stand in ice */
+.stall{padding-top:5rem;background:radial-gradient(90% 20rem at 50% 12%,rgba(255,190,84,.30),transparent),linear-gradient(180deg,#143126,#0d2119 55%,#08140f)}
+.awn{position:absolute;inset:0 0 auto;height:3.75rem;background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 26%,transparent 60%,rgba(0,0,0,.30)),repeating-linear-gradient(90deg,#f2f4ee 0 10%,#f07a12 10% 20%);--sc:radial-gradient(50% 100% at 50% 0,#000 97%,transparent) 0 100%/10% 1.125rem repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 1.0625rem) no-repeat;-webkit-mask:var(--sc);mask:var(--sc);transform-origin:50% 0;transition:transform 1s var(--pop)}
+.stall:not(.opened) .awn{transform:scaleY(.36)}
+.stall::before{content:'';position:absolute;inset:3.5rem 0 auto;height:2.5rem;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent)}
+.stall .edge{position:relative;z-index:1;height:1.875rem;margin-top:.625rem;border-radius:.375rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30' preserveAspectRatio='none'%3E%3Cpath fill='%239cc8e6' d='M0 8h120v22H0z'/%3E%3Cpath fill='%23f3fbff' d='M0 10l9-9 11 5-4 11zM24 14l8-12 13 3 1 12zM50 11l10-9 10 7-6 11zM74 13l6-10 14 1 2 11zM100 12l8-10 12 6v8z'/%3E%3Cpath fill='%23cfe9f9' d='M4 24l12-8 9 6-7 8H6zM29 22l14-6 8 9-9 5H31zM56 24l9-7 12 5-5 8H60zM82 23l13-7 9 8-8 6H84zM107 25l9-7 4 4v8h-10z'/%3E%3Cpath fill='%23ffffff' d='M12 3l5 3-6 4zM36 5l6 1-7 5zM60 4l6 4-7 3zM84 5l6 0-5 5zM110 4l6 3-7 3zM12 19l5 2-7 4zM40 19l5 4-8 1zM66 20l6 2-8 3zM92 19l6 3-8 3z'/%3E%3C/svg%3E") 0 0/7.5rem 100%;box-shadow:inset 0 -.75rem .75rem -.25rem rgba(20,60,90,.55),0 12px 18px -8px #000}
+.stall .set .shot{margin-bottom:0}
+.stall .bar button{background:linear-gradient(180deg,rgba(66,140,92,.85),rgba(18,56,36,.92))}
+
+/* cold: the fridge */
+.box.sc{max-width:41.25rem}
+.cave .set .fr::before{background:radial-gradient(50% 50% at 50% 56%,rgba(214,238,255,.42),transparent)}
+
+/* chips: the machine */
+.vend{max-width:41.25rem;margin:0 auto;margin-inline:-.375rem;padding:.875rem;border-radius:1.5rem;background:linear-gradient(90deg,#5d060b,#c4151d 9%,#a30f16 50%,#c4151d 91%,#5d060b);box-shadow:inset 0 1.500px 0 rgba(255,210,210,.75),inset 0 0 0 1px rgba(255,180,180,.2),0 40px 70px -30px #000}
+.top_{display:grid;place-items:center;height:3.25rem;margin-bottom:.75rem;border-radius:.875rem;background:linear-gradient(180deg,#07090e,#121722);box-shadow:inset 0 2px 8px #000,0 1px 0 rgba(255,190,190,.5)}
+.top_ svg{width:6.5rem;fill:var(--red);overflow:visible;filter:drop-shadow(0 0 6px rgba(255,42,42,.8))}
+.win_{position:relative;padding:.875rem .75rem;border-radius:1rem;background:radial-gradient(90% 60% at 50% 0,rgba(190,224,255,.28),transparent),linear-gradient(180deg,#111a28,#070b12);box-shadow:inset 0 4px 14px #000,inset 0 0 0 1px rgba(214,236,255,.18),0 1px 0 rgba(255,190,190,.5);overflow:hidden}
+.win_::after{content:'';position:absolute;inset:0;background:linear-gradient(112deg,transparent 24%,rgba(255,255,255,.10) 32%,rgba(255,255,255,.03) 42%,transparent 43%);pointer-events:none}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem .875rem}
+.slots .tile{position:relative}
+.slots .fr{padding:.25rem 12% .75rem}
+.code{position:absolute;z-index:6;top:0;right:0;padding:.3125rem .5rem .25rem;border-radius:.4375rem;background:#05070b;color:#ff5a4a;font:700 var(--f2)/1 var(--d);direction:ltr;box-shadow:inset 0 0 0 1px rgba(255,90,74,.4)}
+.coil{position:absolute;z-index:2;inset:auto 0 0;height:2.25rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 36'%3E%3Cpath d='M1 33C1 12 6 3 11 3s10 9 10 30' fill='none' stroke='%23364356' stroke-width='3.600'/%3E%3Cpath d='M1 33C1 12 6 3 11 3s10 9 10 30' fill='none' stroke='%23d5dfeb' stroke-width='1.700'/%3E%3C/svg%3E") 50% 0/1.375rem 100% repeat-x,linear-gradient(180deg,transparent 88%,#8c99aa 88%,#2b3441);pointer-events:none}
+.flap{height:2.75rem;margin:.875rem 16% .125rem;border-radius:.75rem;background:linear-gradient(180deg,#05070b 22%,#1c2431 23%,#0c1119);box-shadow:inset 0 3px 8px #000,0 1px 0 rgba(255,190,190,.5)}
+.vend .win_{opacity:.4}.vend.opened .win_{opacity:1;animation:neon 1.100s backwards}
+
+/* latte: seen from above, it turns while you scroll */
+.lat{display:grid;gap:1.25rem}
+.lat .cl{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:1.125rem}
+.lat .stand{grid-row:1/-1;grid-column:1}
+.lat .cl:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}.lat .cl:nth-child(even) .stand{grid-column:2}.lat .cl:nth-child(even)>:not(.stand){grid-column:1}
+.lat .cl>h3{grid-row:2;grid-column:2;font-weight:800;font-size:var(--f5);line-height:1.2;margin:0}.lat .cl>p{display:none}.lat .bp{grid-row:3;grid-column:2;margin:0}
+.lat .bp .p{font-size:var(--f5)}
+.lat .stand::before{content:'';position:absolute;inset:-4%;background:radial-gradient(50% 50% at 50% 50%,rgba(255,196,128,.26),transparent)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.lat .shot .ph{animation:cup linear both!important;animation-timeline:view()!important}@keyframes cup{from{transform:rotate(-26deg) scale(.9)}50%{transform:none}to{transform:rotate(26deg) scale(.96)}}}}
+
+/* lablabi: one big steaming bowl */
+.pot{display:grid;grid-template-columns:minmax(0,25rem);justify-content:center}
+.pot .stand{padding:1.5rem 4% 0}
+.pot .stand::before{content:'';position:absolute;inset:4% -6% -6%;background:radial-gradient(50% 50% at 50% 60%,rgba(255,150,60,.36),transparent)}
+.pot .stand .shot{position:relative}
+.pot .steam{width:9rem;margin-left:-4.5rem;height:44%}.pot .steam i{width:2.75rem;height:6rem}
+.pot h3{font-weight:800;font-size:var(--f6)}.pot .bp .p{font-size:var(--f5)}
+.pot.two_{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem .875rem}.pot.two_ .steam{width:3.5rem;margin-left:-1.75rem}.pot.two_ .steam i{width:1.25rem;height:3.5rem}.pot.two_ h3{font-size:var(--f3)}
+
+/* hookah: it stays beside you and takes the colour of the flavour */
+.lounge{display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);gap:.75rem;align-items:start}
+.pipe{position:sticky;top:calc(48*var(--h) - 9rem);aspect-ratio:62/110;isolation:isolate}
+.pipe::before{content:'';position:absolute;z-index:-1;inset:24% -30% -6%;background:radial-gradient(50% 50% at 50% 62%,rgba(var(--c),.5),rgba(var(--c),.12) 60%,transparent)}
+.pics_,.pics_ .v{position:absolute;inset:0;width:100%;height:100%}
+.sc .pipe .ph{aspect-ratio:auto;height:100%;padding:0}
+.pics_ .v{animation:lit .5s}
+.smoke{position:absolute;z-index:2;left:43%;top:5%;width:0;height:0}
+.smoke i{position:absolute;left:-1.625rem;top:-1.25rem;width:3.25rem;height:3.25rem;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(222,232,248,.42),rgba(200,214,240,.14) 55%,transparent);opacity:0;animation:smoke 6s linear infinite}
+.smoke i:nth-child(2){animation-delay:-1.200s}.smoke i:nth-child(3){animation-delay:-2.400s}.smoke i:nth-child(4){animation-delay:-3.600s}.smoke i:nth-child(5){animation-delay:-4.800s}
+@keyframes smoke{0%{opacity:0;transform:translate(0,1.25rem) scale(.4)}14%{opacity:.95}50%{transform:translate(1rem,-2.75rem) scale(1.5)}100%{opacity:0;transform:translate(-.875rem,-7.5rem) scale(3.1)}}
+.fv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.625rem;min-height:5rem;padding:.625rem 0;border-top:1px solid var(--line);cursor:pointer}
+.fv:first-child{border-top:0}
+.fv h3{font-weight:700;font-size:var(--f3);line-height:1.25}
+.fv .p{margin-top:3px;font-size:var(--f3);color:var(--core)}
+.gem{width:1.125rem;height:1.125rem;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff,rgba(var(--c),1) 38%,rgba(var(--c),.45));box-shadow:0 0 0 0 rgba(var(--c),0);transition:transform .4s var(--pop),box-shadow .4s}
+.fv.on .gem:not(.pic){transform:scale(1.3);box-shadow:0 0 14px 3px rgba(var(--c),.75)}
+.gem.pic{width:2.75rem;height:2.75rem;background:none;border-radius:0}
+.fv .step{height:2.75rem}.fv .step button{width:2.125rem;height:2.75rem}
+
+@media (min-width:600px),(min-width:520px) and (min-aspect-ratio:11/10){
+  .case,.box.sc,.vend{margin-inline:auto}
+  .grate{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 1.25rem}
+  .cafe .grate{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lat{grid-template-columns:repeat(3,minmax(0,1fr))}.lat .cl,.lat .cl:nth-child(even){display:flex}.lat .cl>h3{margin-top:.75rem}
+  .many{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  .lounge{grid-template-columns:minmax(0,40%) minmax(0,1fr);max-width:46rem;margin:auto;gap:2rem}
+  .pipe{max-width:17rem;width:100%;margin:auto;top:calc(48*var(--h) - 14rem)}
+}
+@media (min-width:640px) and (min-aspect-ratio:11/10){
+  .pass .grate{grid-template-columns:repeat(4,minmax(0,1fr))}.many{grid-column:span 2;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+}
+@media (min-width:1001px) and (min-aspect-ratio:11/10){.case,.box.sc{max-width:58rem}}
+@media (max-height:520px) and (min-aspect-ratio:11/10){.pipe{max-width:calc(46*var(--h));top:calc(8*var(--h))}}
+@media (max-width:350px){.many{gap:0 .625rem}.many h3{font-size:var(--f4)}.lounge{grid-template-columns:minmax(0,31%) minmax(0,1fr);gap:.5rem}.gem{width:.875rem;height:.875rem}.fv{gap:.5rem}}
+.lean .steam i:nth-child(n+3),.lean .smoke i:nth-child(n+4){display:none}
+</style>
 </head>
 <body>
 <div class="wall" aria-hidden="true"></div>
@@ -511,8 +684,9 @@ async function newer(ver) {
   return (await r.json())[0] || null;
 }
 const money = n => Number(n || 0).toLocaleString('en-US');
-const hasPic = i => !!i.photo;
-const picOf = (i, w = 560) => i.photo.startsWith('data:') ? i.photo : PHOTOS + (w <= 480 ? i.photo.replace('.', '-s.') : i.photo);
+let artOf = null, artTo = null; // drawings for dishes that have no photo yet: only the menu has them
+const hasPic = i => !!(i.photo || artOf?.(i));
+const picOf = (i, w = 560) => !i.photo ? 'art:' + artOf(i) : i.photo.startsWith('data:') ? i.photo : PHOTOS + (w <= 480 ? i.photo.replace('.', '-s.') : i.photo);
 const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 function within(from, to, now = new Date()) { if (!from || !to || from === to) return true; const t = now.getHours() * 60 + now.getMinutes(), a = mins(from), b = mins(to); return a < b ? t >= a && t < b : t >= a || t < b; }
 const clock = t => { let [h, m] = t.split(':').map(Number); const w = !h ? 'بالليل' : h < 5 ? 'الفجر' : h < 12 ? 'الصبح' : h < 15 ? 'الظهر' : h < 18 ? 'العصر' : 'بالليل'; h = h % 12 || 12; return `${h}${m ? ':' + String(m).padStart(2, '0') : ''} ${w}`; };
@@ -556,18 +730,20 @@ const price = n => h('span', {class: 'p'}, money(n));
 /* ---------- photos ---------- */
 // "loading" goes before "src", or the browser would fetch every photo at once
 const picture = (src, cls, lazy = true) => h('img', {class: cls, alt: '', decoding: 'async', loading: lazy ? 'lazy' : 'eager', draggable: 'false', src});
+const drawing = (i, cls) => h('img', {class: cls, alt: '', decoding: 'async', draggable: 'false', 'data-art': artOf(i)}); // gets its address from artTo, once it is there
 // a photo set in a thick glass block: the edge bends an outer copy, the inner one is always the whole photo
 function photo(i, w = 560, lazy = true) {
   const box = h('span', {class: 'ph'}), none = () => { box.className = 'ph none'; box.replaceChildren(eyesSvg('')); };
   if (!i || !hasPic(i)) { none(); return box; }
-  const src = picOf(i, w), m = picture(src, 'm', lazy);
+  const src = picOf(i, w), m = i.photo ? picture(src, 'm', lazy) : drawing(i, 'm');
   m.onload = () => box.classList.add('ok'); m.onerror = none;
-  box.append(picture(src, 'e', lazy), m, h('i'));
+  if (i.photo) box.append(picture(src, 'e', lazy)); else { box.classList.add('cut'); artTo(m, artOf(i)); }
+  box.append(m, h('i'));
   return box;
 }
 function thumb(i, w = 160) {
   const box = h('span', {class: 'th'});
-  if (i && hasPic(i)) { const m = picture(picOf(i, w), ''); m.onerror = () => box.replaceChildren(eyesSvg('')); box.append(m); } else box.append(eyesSvg(''));
+  if (i && hasPic(i)) { const m = i.photo ? picture(picOf(i, w), '') : drawing(i, ''); m.onerror = () => box.replaceChildren(eyesSvg('')); if (!i.photo) { box.classList.add('cut'); artTo(m, artOf(i)); } box.append(m); } else box.append(eyesSvg(''));
   return box;
 }
 // everything inside an offer, every photo whole: a big one, and the others in a column beside it
@@ -627,6 +803,126 @@ function missing(head, text) {
   head.classList.add('need'); head.parentNode.classList.remove('ask'); void head.offsetWidth; head.parentNode.classList.add('ask');
   head.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'}); buzz([20, 40, 20]);
 }
+</script>
+<script>
+'use strict';
+/* every section stands in a place of its own: the grill, the fridge, the glass case, the lounge ...
+   which place, and which drawing a dish without a photo gets, comes from its name. a photo from the shop always goes first */
+const simple = s => (s || '').toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/گ/g, 'ك').replace(/چ/g, 'ج').replace(/ئ/g, 'ي').replace(/پ/g, 'ب').replace(/ظ/g, 'ض');
+// a space means "and", a line means "or"
+const says = (t, words) => words.split(' ').every(w => w.split('|').some(x => t.includes(x)));
+const PLACE = [['ارا|اركيل|شيشه|معسل كيل|شيش|معسل', 'hookah'], ['شيك', 'shake'], ['موكتيل|كوكتيل|موهيتو', 'mock'], ['عصير|عصاير|طبيع', 'juice'], ['لاتيه', 'latte'], ['ساخن|حار|قهوه|جاي|شاي|كوفي', 'hot'], ['جبس|شبس|سناك|اندومي', 'chips'], ['لبلبي|شورب', 'pot'],
+  ['بارد|مشروب|غازي|ثلاج', 'cold'], ['حلو|حلا|كيك|دونات', 'sweet'], ['اكل|وجب|بركر|بيتزا|ساندويج|سندويج|مشاوي|معجنات', 'food']];
+const placeKind = new Map();
+function kindOf(c) { if (!c) return null; if (!placeKind.has(c.name)) placeKind.set(c.name, PLACE.find(p => says(simple(c.name), p[0]))?.[1] || null); return placeKind.get(c.name); }
+const BUR = 'بركر|برجر', FRI = 'فنكر|فنجر|بطاط|فرايز', COLA = 'ببسي|بيبسي|كولا|كوكا';
+const DRAWN = {
+  food: [[`${BUR}|زنكر دجاج|زنكر|كرسبي جبن`, 'chick'], [`${BUR}|زنكر دجاج|زنكر|كرسبي`, 'chickc'], [`${BUR} جبن`, 'burger'], [BUR, 'burgerc'], ['صاج', 'saj'], ['بيتزا خضار|خضر', 'pzveg'], ['بيتزا دجاج', 'pzchi'], ['بيتزا', 'pzpep'], ['ريزو جبن', 'rizch'], ['ريزو دايت', 'rizdi'], ['ريزو سبايسي|حار', 'rizsp'], ['ريزو', 'rizcl'],
+    ['شاورما|لفه|راب', 'shaw'], [`${FRI} كرسبي`, 'friescr'], [`${FRI} جبن`, 'friesch'], [FRI, 'fries'], ['ستربس|نكت|ناكت', 'strips'], ['نودلز|اندومي', 'noodles'], ['لبلبي', 'lablabi']],
+  shake: [['اوريو|نوتيلا|شوكليت|جوكليت', 'shoreo'], ['لوتس|كراميل', 'shlotus'], ['بستاش|فستق', 'shpis'], ['شادو', 'shshadow'], ['فراول|توت', 'shstraw'], ['', 'shcer']],
+  sweet: [['no|نمبر', 'no1'], ['اوريو', 'oreo'], ['باونتي', 'bounty'], ['تويكس', 'twix'], ['سنيكرس', 'snick'], ['كيت', 'kit'], ['انفجار|لافا', 'lava'], ['اصابع|نوتيلا', 'fingers'], ['براوني|كيك', 'brownie'], ['شاميه|كورن', 'popcorn']],
+  mock: [['شادو', 'mshadow'], ['سنشاين|برتقال', 'msun'], ['منكو|مانكو|مانجو|كولاد', 'mmango'], ['حمز|فراول|توت', 'mhamz'], ['كرسمس|كرسماس', 'mxmas'], ['', 'msun']],
+  hookah: [['فنجان|راس', 'fenjan'], ['انكليزي|انجليزي', 'hkeng'], ['تفاح', 'hkapp'], ['حمضيات|برتقال', 'hkcit'], ['شادو', 'hkshadow'], ['علج|علك', 'hkgum'], ['ليمون', 'hklem'], ['نعناع', 'hkmint'], ['عنب|توت', 'hkgrape'], ['معجنات|كيك', 'hkcake'], ['', 'hkshadow']],
+  juice: [['موز شوكليت|جوكليت', 'jbacho'], ['موز فراول', 'jbastr'], ['موز برتقال', 'jbaor'], ['موز بستاش|فستق', 'jbapis'], ['موز حليب', 'jbamilk'], ['موز', 'jbanana'], ['ليمون نعناع', 'jlemint'], ['ليمون برتقال', 'jleor'], ['ليمون', 'jlemon'], ['فراول', 'jbastr'], ['', 'jorange']],
+  cold: [[`${COLA} ثلج`, 'colaice'], [`${COLA} دايت|زيرو|لايت`, 'diet'], [COLA, 'pepsi'], ['تايكر|طاقه|ريد', 'tiger'], ['تفاح', 'apple'], ['ثلج ليمون', 'icelem'], ['ثلج', 'ice'], ['ماء|مي|ليمون', 'watlem'], ['', 'soda']],
+  hot: [['كرك', 'karak'], ['جاي|شاي حليب', 'teamilk'], ['جاي|شاي', 'tea'], ['عربي', 'arab'], ['كابتشينو|كبتشينو|كابتشنو|لاتيه', 'capp'], ['هوت|شوكليت|جوكليت', 'hotch'], ['نسكاف', 'nes'], ['قهوه|تركي', 'turk'], ['', 'nes']],
+  latte: [['كراميل', 'latcar'], ['شادو', 'latsha'], ['', 'latvan']],
+  chips: [['نودلز|اندومي', 'noodles'], ['دوريت|ناجو', 'tort'], ['جيتو|حار', 'hot'], ['', 'lays']],
+  pot: [['', 'lablabi']],
+};
+const drawn = new Map();
+artOf = i => {
+  const k = kindOf(D.cats.find(c => c.id === i.cat)), at = k + '|' + i.name;
+  if (!drawn.has(at)) { const t = simple(i.name); drawn.set(at, ((DRAWN[k] || [...DRAWN.food, ...DRAWN.sweet]).find(r => says(t, r[0])) || [])[1] || null); }
+  return drawn.get(at);
+};
+
+/* all drawings come in one file and appear one after the other while it arrives */
+const ART = {}, wanted = {};
+artTo = (m, k) => { if (ART[k]) m.src = ART[k]; else (wanted[k] ||= []).push(m); };
+let sentFor = false;
+async function loadArt(turn = 0) {
+  sentFor = true;
+  try {
+    const r = await fetch('art.bin'); if (!r.ok) throw 0;
+    const rd = r.body.getReader(); let buf = new Uint8Array(0), list = null, n = 0;
+    for (;;) {
+      const {done, value} = await rd.read();
+      if (value) { const b = new Uint8Array(buf.length + value.length); b.set(buf); b.set(value, buf.length); buf = b; }
+      if (!list) { const e = buf.indexOf(10); if (e >= 0) { list = JSON.parse(new TextDecoder().decode(buf.subarray(0, e))); buf = buf.slice(e + 1); } }
+      while (list && n < list.length && buf.length >= list[n][1]) {
+        const [k, s] = list[n++];
+        if (!ART[k]) { ART[k] = URL.createObjectURL(new Blob([buf.slice(0, s)], {type: 'image/webp'})); (wanted[k] || []).forEach(m => { m.src = ART[k]; }); delete wanted[k]; }
+        buf = buf.slice(s);
+      }
+      if (done) break;
+    }
+    if (!list || n < list.length) throw 0;
+    Object.values(wanted).flat().forEach(m => m.onerror?.());
+  } catch { turn < 5 ? setTimeout(() => loadArt(turn + 1), 1500 * (turn + 1)) : Object.values(wanted).flat().forEach(m => m.onerror?.()); }
+}
+
+/* ---------- the places ---------- */
+const GLOW = {mshadow: '47,107,255', msun: '255,140,40', mmango: '255,190,50', mhamz: '255,60,92', mxmas: '60,210,110', hkeng: '206,122,40', hkapp: '255,48,54', hkcit: '255,146,30', hkshadow: '47,120,255', hkgum: '255,96,176', hklem: '190,232,40', hkmint: '30,206,120', hkgrape: '150,70,240', hkcake: '240,184,96', fenjan: '220,110,60'};
+const glow = i => `--c:${GLOW[artOf(i)] || '120,184,255'}`;
+const bits = (n, tag = 'i') => Array.from({length: n}, () => h(tag));
+const perShelf = n => { const w = wide.matches && innerWidth > 1000 ? 5 : tablet.matches ? 4 : 3; return n % w === 1 && n > 1 && w > 3 ? w - 1 : w; };
+function shelves(items, each = tile) {
+  const n = perShelf(items.length), out = [];
+  for (let k = 0; k < items.length; k += n) out.push(h('div', {class: 'shelf'}, h('div', {class: 'set', style: `--n:${n}`}, items.slice(k, k + n).map(i => { const t = each(i); t.style.cssText = glow(i); return t; })), h('div', {class: 'edge'})));
+  return out;
+}
+// the same dish in sizes becomes one card with all its sizes
+const SIZE = /(صغير[هة]?|وسط|متوسط[هة]?|كبير[هة]?|عائلي[هة]?|\d+\s*قطع[هة]?)/;
+function bySize(items) {
+  const sets = new Map();
+  for (const i of items) { const m = i.name.match(SIZE), base = m ? simple(i.name.replace(SIZE, ' ')).split(/\s+/).filter(Boolean).sort().join(' ') : i.id; sets.has(base) ? sets.get(base).push(i) : sets.set(base, [i]); }
+  return [...sets.values()].map(s => s.sort((a, b) => a.price - b.price));
+}
+const nameOnly = i => i.name.replace(SIZE, ' ').replace(/\s+/g, ' ').trim(), sizeOf = i => i.name.match(SIZE)[0].replace(/(\d)\s*(قطع)/, '$1 $2');
+function cell(i, more) {
+  const p = photo(i, 480);
+  return h('article', {class: 'cl see-in' + (i.off ? ' out' : '')}, h('div', {class: 'stand'}, shot(i, p), more), h('h3', {}, i.name), i.note ? h('p', {}, i.note) : null, h('div', {class: 'bp'}, price(i.price), buyItem(i, p)));
+}
+function sizes(set) {
+  const best = set.find(i => i.photo) || set[set.length - 1], p = photo(best, 480);
+  return h('article', {class: 'cl many see-in'}, h('div', {class: 'stand'}, shot(best, p)), h('div', {class: 'sz'}, h('h3', {}, nameOnly(set[0])), set.map(i => h('div', {class: 'szl' + (i.off ? ' out' : '')}, h('span', {}, sizeOf(i), price(i.price)), buyItem(i, p)))));
+}
+const steam = () => h('span', {class: 'steam'}, bits(3));
+const SCENE = {
+  food: items => {
+    const sets = bySize(items), one = sets.filter(s => s.length < 2).flat(), many = sets.filter(s => s.length > 1), out = [], n = wide.matches ? 4 : tablet.matches ? 3 : 2;
+    // a card with sizes after every two rows, so the big ones are spread over the section
+    let k = 0; const step = many.length ? Math.max(n, Math.ceil(one.length / n / (many.length + .01)) * n) : one.length;
+    while (k < one.length || many.length) { out.push(...one.slice(k, k + step).map(i => cell(i))); k += step; if (many.length) out.push(sizes(many.shift())); if (wide.matches && many.length) out.push(sizes(many.shift())); }
+    return h('div', {class: 'sc pass'}, h('div', {class: 'lamps'}, bits(wide.matches ? 5 : tablet.matches ? 4 : 3, 'span')), h('div', {class: 'grate'}, out));
+  },
+  hot: items => h('div', {class: 'sc cafe'}, h('div', {class: 'grate'}, items.map(i => cell(i, steam())))),
+  shake: items => h('div', {class: 'sc case milk'}, h('div', {class: 'halo_'}), shelves(items)),
+  mock: items => h('div', {class: 'sc case neon'}, h('div', {class: 'arch'}), shelves(items)),
+  sweet: items => h('div', {class: 'sc case vit'}, shelves(items), h('div', {class: 'lid glass'}, h('i', {class: 'sweep'}), h('i', {class: 'h'}))),
+  juice: items => h('div', {class: 'sc case stall'}, h('div', {class: 'awn'}), shelves(items)),
+  cold: items => h('div', {class: 'box sc'}, h('div', {class: 'cave'}, shelves(items)), h('div', {class: 'mist'}), h('div', {class: 'door glass'}, h('i', {class: 'sweep'}), h('i', {class: 'h'}), eyesSvg(''))),
+  chips: items => h('div', {class: 'sc vend'}, h('div', {class: 'top_'}, eyesSvg('')), h('div', {class: 'win_'}, h('div', {class: 'slots'}, items.map((i, k) => { const t = tile(i); $('.fr', t).append(h('i', {class: 'coil'})); t.prepend(h('span', {class: 'code'}, 'ABCDEFGH'[k / 2 | 0] + (k % 2 + 1))); return t; }))), h('div', {class: 'flap'})),
+  latte: items => h('div', {class: 'sc lat'}, items.map(i => cell(i))),
+  pot: items => h('div', {class: 'sc pot' + (items.length > 1 ? ' two_' : '')}, items.map(i => cell(i, steam()))),
+  hookah: items => {
+    const views = h('div', {class: 'pics_'}), pipe = h('div', {class: 'pipe'}, h('div', {class: 'smoke'}, bits(5)), views), heads = items.filter(i => artOf(i) === 'fenjan' && !i.photo);
+    let was = null;
+    const show = i => {
+      if (was === i || heads.includes(i)) return; was = i;
+      const p = photo(i, 560), old = [...views.children]; p.classList.add('v'); views.append(p); setTimeout(() => old.forEach(o => o.remove()), 520);
+      pipe.style.cssText = glow(i); $$('.fv', box).forEach(r => r.classList.toggle('on', r.dataset.i === i.id));
+    };
+    const box = h('div', {class: 'sc lounge'}, pipe, h('div', {class: 'fvs'}, items.map(i => { const b = buyItem(i, null), r = h('article', {class: 'fv' + (i.off ? ' out' : ''), 'data-i': i.id, style: glow(i), onclick: () => show(i)}, heads.includes(i) ? h('span', {class: 'gem pic'}, photo(i, 200)) : h('span', {class: 'gem'}), h('div', {class: 'tx'}, h('h3', {}, i.name), price(i.price)), b); return r; })));
+    // the hookah takes the colour of the flavour in the middle of the screen
+    const mid = new IntersectionObserver(es => { const e = es.find(e => e.isIntersecting); if (e) show(items.find(i => i.id === e.target.dataset.i)); }, {rootMargin: '-42% 0px -50% 0px'});
+    $$('.fv', box).forEach(r => mid.observe(r)); show(items.find(i => !heads.includes(i)) || items[0]);
+    return box;
+  },
+};
+// what moves in a place moves only while somebody can see it
+const nearby = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('near', e.isIntersecting)), {rootMargin: '10% 0px'});
 </script>
 <script>
 'use strict';
@@ -694,7 +990,7 @@ let hero;
 $('#eyes').innerHTML = `<defs><radialGradient id="ey"><stop offset="0" stop-color="#ff2a2a" stop-opacity=".55"/><stop offset="1" stop-color="#ff2a2a" stop-opacity="0"/></radialGradient></defs><ellipse class="halo" cx="0" cy="2" rx="92" ry="46"/><g class="look"><g class="in">${EYES}</g></g>`;
 function drawHero() {
   hero?.stop();
-  const all = D.items.filter(i => !i.off && hasPic(i)), its = [...new Set([...all.filter(i => i.top), ...all])].slice(0, 8), N = its.length;
+  const all = D.items.filter(i => !i.off && hasPic(i)), its = [...new Set([...all.filter(i => i.top), ...D.cats.map(c => all.find(i => i.cat === c.id)).filter(Boolean), ...all])].slice(0, 8), N = its.length;
   const box = $('#ring'), first = $('#first'), shade = $('#shade');
   root.classList.toggle('loading', !ready); root.classList.toggle('bare', ready && !N); root.classList.toggle('vacant', ready && !D.items.length);
   $('#line').textContent = ready && !D.items.length ? 'المنيو ديتجهّز. لحد ما يكمل، اطلب بالواتساب.' : 'اطلب من مكانك، والأكل يجيك.';
@@ -858,6 +1154,12 @@ function section(c) {
   let items = D.items.filter(i => i.cat === c.id);
   if (!items.length) return null;
   items = [...items.filter(i => !i.off), ...items.filter(i => i.off)];
+  const place = SCENE[kindOf(c)];
+  if (place) {
+    const body = h('div'), draw = () => { live = live.filter(b => !(b.at || b) .isConnected || !body.contains(b.at || b)); body.replaceChildren(place(items)); watch(body); };
+    redraw.push(draw); draw();
+    return h('section', {class: 'sec s-' + kindOf(c), id: c.id, 'data-c': c.id}, h('header', {}, h('h2', {}, c.name)), body);
+  }
   const look = ['fridge', 'rows'].includes(c.look) ? c.look : 'big', hands = look === 'big' && !redraw.length && items.some(i => i.hand), body = h('div'), head = h('header', {}, h('h2', {}, c.name));
   const draw = () => {
     live = live.filter(b => !(b instanceof Node && body.contains(b)));
@@ -878,7 +1180,7 @@ for (const q of [tablet, wide]) q.addEventListener?.('change', () => { redraw.fo
 function fridge(items) {
   const shelves = [];
   for (let n = 0; n < items.length; n += 3) shelves.push(h('div', {class: 'shelf'}, h('div', {class: 'tiles'}, items.slice(n, n + 3).map(tile)), h('div', {class: 'edge'})));
-  return h('div', {class: 'box', id: 'box'}, h('div', {class: 'cave'}, shelves), h('div', {class: 'mist'}), h('div', {class: 'door glass'}, h('i', {class: 'sweep'}), h('i', {class: 'h'}), eyesSvg('')));
+  return h('div', {class: 'box'}, h('div', {class: 'cave'}, shelves), h('div', {class: 'mist'}), h('div', {class: 'door glass'}, h('i', {class: 'sweep'}), h('i', {class: 'h'}), eyesSvg('')));
 }
 function tile(i) {
   const p = photo(i, 400), n = h('b', {class: 'n'}), bar = h('div', {class: 'bar'}), add = () => change({id: i.id, no: []}, 1, $('.m', p));
@@ -889,20 +1191,23 @@ function tile(i) {
     if (was === null || !q !== !was) bar.replaceChildren(...(i.off ? [h('span', {}, 'خلص')] : [h('button', {type: 'button', 'aria-label': 'زيد ' + i.name, onclick: add}, ic('plus')), q ? h('button', {type: 'button', 'aria-label': 'نقّص ' + i.name, onclick: () => less(i.id)}, ic('minus')) : null].filter(Boolean)));
     n.textContent = q || ''; n.hidden = !q; was = q;
   };
-  draw(); live.push({draw});
+  draw(); live.push({draw, at: bar});
   return h('article', {class: 'tile' + (i.off ? ' out' : '')}, h('div', {class: 'fr'}, shot(i, p), n), h('h3', {}, i.name), price(i.price), bar);
 }
 
 /* ---------- the Shadow picks ---------- */
 let budget = 10000, picked = null;
-const kind = f => D.items.filter(i => !i.off && hasPic(i) && f(D.cats.find(c => c.id === i.cat)?.look, i.cat));
-const mains = () => kind((l, c) => l === 'big' && c !== 'sweet'), drinks = () => kind(l => l === 'fridge' || l === 'rows');
+// what a section is for: something to eat, to drink, or sweet. a section with an unknown name goes by its look
+const ROLE = {food: 'eat', pot: 'eat', cold: 'drink', shake: 'drink', mock: 'drink', juice: 'drink', hot: 'drink', latte: 'drink', sweet: 'sweet', chips: '', hookah: ''};
+const roleOf = c => c ? kindOf(c) ? ROLE[kindOf(c)] : c.look === 'big' ? 'eat' : 'drink' : '';
+const kind = r => D.items.filter(i => !i.off && hasPic(i) && roleOf(D.cats.find(c => c.id === i.cat)) === r);
+const mains = () => kind('eat'), drinks = () => kind('drink');
 function drawPick() {
   if (mains().length < 2 || drinks().length < 2) return null; // not enough on the menu to play with yet
   const wins = [0, 1, 2].map(() => h('div', {class: 'win glass'}, h('div', {class: 'reel'}, h('div', {}, eyesSvg('')))));
   const got = h('div', {class: 'got'}), acts = h('div', {class: 'two'});
   const spin = () => {
-    const A = mains(), B = drinks(), C = [null, ...kind((l, c) => c === 'sweet')], all = [];
+    const A = mains(), B = drinks(), C = [null, ...kind('sweet')], all = [];
     for (const a of A) for (const b of B) for (const c of C) { const s = a.price + b.price + (c?.price || 0); if (s <= budget) all.push([[a, b, c], s]); }
     if (!all.length) { got.textContent = 'ما لگيت شي بهالمبلغ، زيده شوية'; return; }
     const top = Math.max(...all.map(x => x[1])), good = all.filter(x => x[1] >= top - 1500 && (!picked || String(x[0].map(i => i?.id)) !== String(picked[0].map(i => i?.id))));
@@ -946,8 +1251,8 @@ function mark(id, still) {
   if (id !== now) { const t = thumb(D.items.find(i => i.cat === id && !i.off && hasPic(i)) || D.items.find(i => i.cat === id), 180), old = [...w.children]; w.append(t); setTimeout(() => old.forEach(o => o.remove()), 380); now = id; }
   if (box.scrollWidth > box.clientWidth + 2) box.scrollBy({left: b.getBoundingClientRect().left + b.offsetWidth / 2 - box.getBoundingClientRect().left - box.clientWidth / 2, behavior: calm ? 'auto' : 'smooth'});
 }
-const door = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('opened'); door.disconnect(); } }), {threshold: .28});
-const watch = r => $$('.see-in', r).forEach(e => lights.observe(e));
+const door = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('opened'); door.unobserve(e.target); } }), {rootMargin: '0px 0px -34% 0px'});
+const watch = r => { $$('.see-in', r).forEach(e => lights.observe(e)); $$('.sc,.box', r).forEach(e => { door.observe(e); nearby.observe(e); }); };
 
 function drawPage() {
   live = []; redraw = [];
@@ -955,7 +1260,7 @@ function drawPage() {
   const parts = [drawDeals()]; let asked = false;
   for (const c of D.cats) { const s = section(c); parts.push(s); if (s && !asked) { asked = true; parts.push(drawPick()); } }
   $('#body').replaceChildren(...parts.filter(Boolean));
-  watch($('#body')); if ($('#box')) door.observe($('#box'));
+  watch($('#body')); if (!sentFor && D.items.some(i => !i.photo && hasPic(i))) loadArt();
   drawDock(); drawFoot(); paint();
   where_.disconnect(); [$('#hero'), ...$$('.sec', $('#body'))].forEach(s => where_.observe(s));
 }
@@ -973,7 +1278,7 @@ function drawAgain() {
 function drawDock() {
   const cats = D.cats.filter(c => D.items.some(i => i.cat === c.id));
   now = spot = null;
-  for (const c of cats) { const i = D.items.find(i => i.cat === c.id && !i.off && hasPic(i)); if (i) new Image().src = picOf(i, 180); }
+  for (const c of cats) { const i = D.items.find(i => i.cat === c.id && !i.off && hasPic(i)); if (i?.photo) new Image().src = picOf(i, 180); }
   $('#dock').replaceChildren(h('div', {class: 'nav glass'}, h('div', {class: 'cats'}, h('span', {class: 'coin'}, h('span', {class: 'w'})), cats.map(c => h('button', {type: 'button', 'data-c': c.id, onclick: () => go(c.id)}, c.name)))),
     h('button', {class: 'tray', id: 'tray', type: 'button', 'aria-label': 'شوف طلبك', onclick: openOrder}, h('span', {class: 'c', id: 'cnt'}), h('span', {class: 's'}, 'طلبك', h('span', {class: 'num', id: 'sum'}))));
   new ResizeObserver(() => now && mark(now, true)).observe($('.cats'));
@@ -1087,7 +1392,7 @@ try { sessionStorage.setItem('smenu-in', '1'); } catch {}
 /* ---------- the menu itself: at once from this phone, and right after that from the shop ---------- */
 let lost = false, asking = false, tick0;
 const clockwork = () => D.offers.map(o => +!!dealOn(o)).join('') + within(D.shop.open, D.shop.close);
-function renew() { const y = scrollY; drawPage(); $$('.see-in').forEach(e => e.classList.add('in')); $('#box')?.classList.add('opened'); scrollTo(0, y); tick0 = clockwork(); }
+function renew() { const y = scrollY; drawPage(); $$('.see-in').forEach(e => e.classList.add('in')); $$('.sc,.box').forEach(e => e.classList.add('opened')); scrollTo(0, y); tick0 = clockwork(); }
 async function sync() {
   if (asking) return; asking = true;
   try {
