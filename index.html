@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BjjgTr2EI9LfTxeKl9ItIq7tts7tQ04TqWUHimCa3Uk=' 'sha256-1d+nLrs4Wz+f0Ag6/hDFVFj/lUAuUx2MdQKl02vsl6Y=' 'sha256-37oqjilSMlwSuc34mRfWxWkSTqmLfjMjd59RsCpUv1g=' 'sha256-G5rsMDhPrR9ZMx7qTeP74FbLtKyaFxIfF7nHt27dulM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src 'self' https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BjjgTr2EI9LfTxeKl9ItIq7tts7tQ04TqWUHimCa3Uk=' 'sha256-gA/ew0T+neSQAHEAm6OgjRFdvEEIRADl4EduBLXikdk=' 'sha256-08YbafidAKKQphXpZ2Xm0rOlD0iOZ48P7jh+Ly9gfUg=' 'sha256-UaW1oDcR5iRn2PaUAy1FZePT2Jo4SHP5JGFlesek2b0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src 'self' https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شادو | المنيو</title>
 <meta name="description" content="منيو شادو گيمنگ كافيه. اختار، ودز طلبك بالواتساب، ويجيك لمكانك.">
@@ -459,17 +459,18 @@ main{position:relative;z-index:1}
 </style>
 <style>
 /* a drawing of a dish: whole, on dark glass where a photo would be, and standing free in its place */
-.ph.cut{background:radial-gradient(80% 70% at 50% 34%,#24477c,#101d33 62%,#0a1220)}
-.ph.cut .e{display:none}
-.ph.cut .m{object-fit:contain;box-shadow:none;border-radius:0;opacity:0;transition:opacity .4s}
-.ph.cut.ok .m{opacity:1}
-.th.cut{background:radial-gradient(80% 70% at 50% 34%,#2b5490,#101d33 70%)}.th.cut img{object-fit:contain;padding:9%}
+.ph.drawn{background:radial-gradient(80% 70% at 50% 34%,#24477c,#101d33 62%,#0a1220)}
+.ph.drawn .e{display:none}
+.ph.drawn .m{object-fit:contain;box-shadow:none;border-radius:0;opacity:0;transition:opacity .4s}
+.ph.drawn.ok .m{opacity:1}
+.th.drawn{background:radial-gradient(80% 70% at 50% 34%,#2b5490,#101d33 70%)}.th.drawn img{object-fit:contain;padding:9%}
 .fly[data-art]{object-fit:contain;box-shadow:none}
-.sc .ph.cut{background:none;overflow:visible;border-radius:0;animation:none}
-.sc .ph.cut::before,.sc .ph.cut::after,.sc .ph.cut i{display:none}
-.sc .ph.cut .m{inset:0;width:100%;height:100%;object-position:50% 100%}
-.sc .out .ph.cut{filter:grayscale(1) brightness(.6)}
+.sc .ph.drawn{background:none;overflow:visible;border-radius:0;animation:none}
+.sc .ph.drawn::before,.sc .ph.drawn::after,.sc .ph.drawn i{display:none}
+.sc .ph.drawn .m{inset:0;width:100%;height:100%;object-position:50% 100%}
+.sc .out .ph.drawn{filter:grayscale(1) brightness(.6)}
 .sc{position:relative}
+.rests{content-visibility:auto;overflow-clip-margin:48rem}
 .sc:not(.near) *,.sc:not(.near) *::before,.sc:not(.near) *::after{animation-play-state:paused!important}
 .s-food{--glow:rgba(255,120,40,.2)}.s-hot{--glow:rgba(255,166,84,.16)}.s-sweet{--glow:rgba(255,186,96,.16)}.s-shake{--glow:rgba(255,80,160,.16)}.s-hookah{--glow:rgba(90,110,255,.2)}
 
@@ -506,6 +507,8 @@ main{position:relative;z-index:1}
 @keyframes ember{from{opacity:.42}to{opacity:.9}}
 .many{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:center;gap:0 1rem}
 .many h3{font-weight:800;font-size:var(--f5);margin:0 0 .25rem}
+.solo .bp{margin-top:.25rem}
+.grate .alone{grid-column:1/-1;justify-self:center;width:50%}
 .szl{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:3.75rem;border-top:1px solid var(--line);font:500 var(--f2)/1.2 var(--d);color:var(--dim)}
 .szl .p{font-size:var(--f3);margin-top:2px}
 .szl .add{width:3rem;height:3rem}.szl .step{height:2.75rem}.szl .step button{width:2.25rem;height:2.75rem}
@@ -551,7 +554,7 @@ main{position:relative;z-index:1}
 .stall{padding-top:5rem;background:radial-gradient(90% 20rem at 50% 12%,rgba(255,190,84,.30),transparent),linear-gradient(180deg,#143126,#0d2119 55%,#08140f)}
 .awn{position:absolute;inset:0 0 auto;height:3.75rem;background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 26%,transparent 60%,rgba(0,0,0,.30)),repeating-linear-gradient(90deg,#f2f4ee 0 10%,#f07a12 10% 20%);--sc:radial-gradient(50% 100% at 50% 0,#000 97%,transparent) 0 100%/10% 1.125rem repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 1.0625rem) no-repeat;-webkit-mask:var(--sc);mask:var(--sc);transform-origin:50% 0;transition:transform 1s var(--pop)}
 .stall:not(.opened) .awn{transform:scaleY(.36)}
-.stall::before{content:'';position:absolute;inset:3.5rem 0 auto;height:2.5rem;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent)}
+.stall::before{content:'';position:absolute;inset:2.625rem 0 auto;height:3.5rem;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent)}
 .stall .edge{position:relative;z-index:1;height:1.875rem;margin-top:.625rem;border-radius:.375rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30' preserveAspectRatio='none'%3E%3Cpath fill='%239cc8e6' d='M0 8h120v22H0z'/%3E%3Cpath fill='%23f3fbff' d='M0 10l9-9 11 5-4 11zM24 14l8-12 13 3 1 12zM50 11l10-9 10 7-6 11zM74 13l6-10 14 1 2 11zM100 12l8-10 12 6v8z'/%3E%3Cpath fill='%23cfe9f9' d='M4 24l12-8 9 6-7 8H6zM29 22l14-6 8 9-9 5H31zM56 24l9-7 12 5-5 8H60zM82 23l13-7 9 8-8 6H84zM107 25l9-7 4 4v8h-10z'/%3E%3Cpath fill='%23ffffff' d='M12 3l5 3-6 4zM36 5l6 1-7 5zM60 4l6 4-7 3zM84 5l6 0-5 5zM110 4l6 3-7 3zM12 19l5 2-7 4zM40 19l5 4-8 1zM66 20l6 2-8 3zM92 19l6 3-8 3z'/%3E%3C/svg%3E") 0 0/7.5rem 100%;box-shadow:inset 0 -.75rem .75rem -.25rem rgba(20,60,90,.55),0 12px 18px -8px #000}
 .stall .set .shot{margin-bottom:0}
 .stall .bar button{background:linear-gradient(180deg,rgba(66,140,92,.85),rgba(18,56,36,.92))}
@@ -586,7 +589,7 @@ main{position:relative;z-index:1}
 /* lablabi: one big steaming bowl */
 .pot{display:grid;grid-template-columns:minmax(0,25rem);justify-content:center}
 .pot .stand{padding:1.5rem 4% 0}
-.pot .stand::before{content:'';position:absolute;inset:4% -6% -6%;background:radial-gradient(50% 50% at 50% 60%,rgba(255,150,60,.36),transparent)}
+.pot .stand::before{content:'';position:absolute;inset:24% -6% -14%;background:radial-gradient(50% 50% at 50% 50%,rgba(255,150,60,.36),transparent)}
 .pot .stand .shot{position:relative}
 .pot .steam{width:9rem;margin-left:-4.5rem;height:44%}.pot .steam i{width:2.75rem;height:6rem}
 .pot h3{font-weight:800;font-size:var(--f6)}.pot .bp .p{font-size:var(--f5)}
@@ -595,7 +598,7 @@ main{position:relative;z-index:1}
 /* hookah: it stays beside you and takes the colour of the flavour */
 .lounge{display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);gap:.75rem;align-items:start}
 .pipe{position:sticky;top:calc(48*var(--h) - 9rem);aspect-ratio:62/110;isolation:isolate}
-.pipe::before{content:'';position:absolute;z-index:-1;inset:24% -30% -6%;background:radial-gradient(50% 50% at 50% 62%,rgba(var(--c),.5),rgba(var(--c),.12) 60%,transparent)}
+.pipe::before{content:'';position:absolute;z-index:-1;inset:28% -34% -22%;background:radial-gradient(50% 50% at 50% 50%,rgba(var(--c),.5),rgba(var(--c),.12) 60%,transparent)}
 .pics_,.pics_ .v{position:absolute;inset:0;width:100%;height:100%}
 .sc .pipe .ph{aspect-ratio:auto;height:100%;padding:0}
 .pics_ .v{animation:lit .5s}
@@ -615,13 +618,13 @@ main{position:relative;z-index:1}
 @media (min-width:600px),(min-width:520px) and (min-aspect-ratio:11/10){
   .case,.box.sc,.vend{margin-inline:auto}
   .grate{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 1.25rem}
-  .cafe .grate{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cafe .grate{grid-template-columns:repeat(4,minmax(0,1fr))}.cafe .many{grid-column:span 2}
   .slots{grid-template-columns:repeat(4,minmax(0,1fr))}
   .lat .bp .p{font-size:var(--f5)}
   .lat{grid-template-columns:repeat(3,minmax(0,1fr))}.lat .cl,.lat .cl:nth-child(even){display:flex}.lat .cl>h3{margin-top:.75rem}
   .many{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
   .lounge{grid-template-columns:minmax(0,40%) minmax(0,1fr);max-width:46rem;margin:auto;gap:2rem}
-  .pipe{max-width:17rem;width:100%;margin:auto;top:calc(48*var(--h) - 14rem)}
+  .pipe{max-width:17rem;width:100%;margin:0 auto;top:calc(48*var(--h) - 14rem)}
 }
 @media (min-width:640px) and (min-aspect-ratio:11/10){
   .pass .grate{grid-template-columns:repeat(4,minmax(0,1fr))}.many{grid-column:span 2;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
@@ -738,13 +741,13 @@ function photo(i, w = 560, lazy = true) {
   if (!i || !hasPic(i)) { none(); return box; }
   const src = picOf(i, w), m = i.photo ? picture(src, 'm', lazy) : drawing(i, 'm');
   m.onload = () => box.classList.add('ok'); m.onerror = none;
-  if (i.photo) box.append(picture(src, 'e', lazy)); else { box.classList.add('cut'); artTo(m, artOf(i)); }
+  if (i.photo) box.append(picture(src, 'e', lazy)); else { box.classList.add('drawn'); artTo(m, artOf(i)); }
   box.append(m, h('i'));
   return box;
 }
 function thumb(i, w = 160) {
   const box = h('span', {class: 'th'});
-  if (i && hasPic(i)) { const m = i.photo ? picture(picOf(i, w), '') : drawing(i, ''); m.onerror = () => box.replaceChildren(eyesSvg('')); if (!i.photo) { box.classList.add('cut'); artTo(m, artOf(i)); } box.append(m); } else box.append(eyesSvg(''));
+  if (i && hasPic(i)) { const m = i.photo ? picture(picOf(i, w), '') : drawing(i, ''); m.onerror = () => box.replaceChildren(eyesSvg('')); if (!i.photo) { box.classList.add('drawn'); artTo(m, artOf(i)); } box.append(m); } else box.append(eyesSvg(''));
   return box;
 }
 // everything inside an offer, every photo whole: a big one, and the others in a column beside it
@@ -891,15 +894,28 @@ function sizes(set) {
   return h('article', {class: 'cl many see-in'}, h('div', {class: 'stand'}, shot(best, p)), h('div', {class: 'sz'}, h('h3', {}, nameOnly(set[0])), set.map(i => h('div', {class: 'szl' + (i.off ? ' out' : '')}, h('span', {}, sizeOf(i), price(i.price)), buyItem(i, p)))));
 }
 const steam = () => h('span', {class: 'steam'}, bits(3));
+// one dish over a whole row, the picture beside the words
+function long(i, more) {
+  const p = photo(i, 480);
+  return h('article', {class: 'cl many solo see-in' + (i.off ? ' out' : '')}, h('div', {class: 'stand'}, shot(i, p), more), h('div', {class: 'sz'}, h('h3', {}, i.name), i.note ? h('p', {}, i.note) : null, h('div', {class: 'bp'}, price(i.price), buyItem(i, p))));
+}
+// single dishes and long cards in rows without a gap: as many single ones become long as are needed for that.
+// the long cards are spread over the section. n columns, a long card takes w of them
+function rows(one, many, n, w, each = i => [i]) {
+  const out = []; let x = 0;
+  while (x < one.length && (one.length - x + w * (many.length + x)) % n) x++;
+  const picks = [...one.filter(i => i.top), ...one.filter(i => !i.top).reverse()].slice(0, x), rest = one.filter(i => !picks.includes(i)), longs = [...many, ...picks.map(i => long(i, ...each(i).slice(1)))];
+  if ((rest.length + w * longs.length) % n) longs[longs.length - 1].classList.add('alone'); // nothing left to fill its row: it stands in the middle
+  const pair = n / w, step = longs.length ? Math.max(n, Math.ceil(rest.length / n / (Math.ceil(longs.length / pair) + .01)) * n) : rest.length || 1;
+  for (let k = 0; k < rest.length || longs.length; k += step) out.push(...rest.slice(k, k + step).map(i => cell(...each(i))), ...longs.splice(0, pair));
+  return h('div', {class: 'grate'}, out);
+}
 const SCENE = {
   food: items => {
-    const sets = bySize(items), one = sets.filter(s => s.length < 2).flat(), many = sets.filter(s => s.length > 1), out = [], n = wide.matches ? 4 : tablet.matches ? 3 : 2;
-    // a card with sizes after every two rows, so the big ones are spread over the section
-    let k = 0; const step = many.length ? Math.max(n, Math.ceil(one.length / n / (many.length + .01)) * n) : one.length;
-    while (k < one.length || many.length) { out.push(...one.slice(k, k + step).map(i => cell(i))); k += step; if (many.length) out.push(sizes(many.shift())); if (wide.matches && many.length) out.push(sizes(many.shift())); }
-    return h('div', {class: 'sc pass'}, h('div', {class: 'lamps'}, bits(wide.matches ? 5 : tablet.matches ? 4 : 3, 'span')), h('div', {class: 'grate'}, out));
+    const sets = bySize(items);
+    return h('div', {class: 'sc pass'}, h('div', {class: 'lamps'}, bits(wide.matches ? 5 : tablet.matches ? 4 : 3, 'span')), rows(sets.filter(s => s.length < 2).flat(), sets.filter(s => s.length > 1).map(sizes), wide.matches ? 4 : tablet.matches ? 3 : 2, wide.matches || !tablet.matches ? 2 : 3));
   },
-  hot: items => h('div', {class: 'sc cafe'}, h('div', {class: 'grate'}, items.map(i => cell(i, steam())))),
+  hot: items => h('div', {class: 'sc cafe'}, rows(items, [], wide.matches || tablet.matches ? 4 : 2, 2, i => [i, steam()])),
   shake: items => h('div', {class: 'sc case milk'}, h('div', {class: 'halo_'}), shelves(items)),
   mock: items => h('div', {class: 'sc case neon'}, h('div', {class: 'arch'}), shelves(items)),
   sweet: items => h('div', {class: 'sc case vit'}, shelves(items), h('div', {class: 'lid glass'}, h('i', {class: 'sweep'}), h('i', {class: 'h'}))),
@@ -1152,27 +1168,34 @@ function layout(items) {
   });
   return [...out, ...small.slice(used).map(i => dish(i))];
 }
+// the shop's first field for names was too short and cut two of them. as soon as the shop writes another name, that one is shown
+const WHOLE = {'العصائر الطبيع': 'العصائر الطبيعية', 'المشروبات بارد': 'المشروبات الباردة'}, whole = c => WHOLE[c.name] || c.name;
+// counters inside a part that is drawn anew are not needed any more
+const forget = box => { live = live.filter(b => { const e = b.at || b; return !(e instanceof Node && box.contains(e)); }); };
 function section(c) {
   let items = D.items.filter(i => i.cat === c.id);
   if (!items.length) return null;
   items = [...items.filter(i => !i.off), ...items.filter(i => i.off)];
-  const place = SCENE[kindOf(c)];
+  const at = kindOf(c), place = SCENE[at], body = h('div'), head = h('header', {}, h('h2', {}, whole(c)));
+  const handy = draw => {
+    const b = h('button', {class: 'hand glass', type: 'button', 'aria-pressed': String(oneHand), onclick: () => { oneHand = !oneHand; b.setAttribute('aria-pressed', oneHand); document.startViewTransition && !calm ? document.startViewTransition(draw) : draw(); }}, ic('pad'), h('span', {}, h('b', {}, 'أكل بإيد وحدة'), 'وأنا ألعب'));
+    head.append(b);
+  };
   if (place) {
-    const body = h('div'), draw = () => { live = live.filter(b => !(b.at || b) .isConnected || !body.contains(b.at || b)); body.replaceChildren(place(items)); watch(body); };
+    const hands = at === 'food' && items.some(i => i.hand);
+    const draw = () => { forget(body); body.replaceChildren(place(oneHand && hands ? items.filter(i => i.hand) : items)); watch(body); };
+    if (hands) handy(draw);
     redraw.push(draw); draw();
-    return h('section', {class: 'sec s-' + kindOf(c), id: c.id, 'data-c': c.id}, h('header', {}, h('h2', {}, c.name)), body);
+    return h('section', {class: 'sec s-' + at, id: c.id, 'data-c': c.id}, head, body);
   }
-  const look = ['fridge', 'rows'].includes(c.look) ? c.look : 'big', hands = look === 'big' && !redraw.length && items.some(i => i.hand), body = h('div'), head = h('header', {}, h('h2', {}, c.name));
+  const look = ['fridge', 'rows'].includes(c.look) ? c.look : 'big', hands = look === 'big' && !redraw.length && items.some(i => i.hand);
   const draw = () => {
-    live = live.filter(b => !(b instanceof Node && body.contains(b)));
+    forget(body);
     const its = oneHand && hands ? items.filter(i => i.hand) : items, seen = its.filter(hasPic), rest = its.filter(i => !hasPic(i));
     body.replaceChildren(...[seen.length ? look === 'fridge' ? fridge(seen) : look === 'rows' ? h('div', {class: 'hots'}, seen.map(row)) : h('div', {class: 'list', 'data-n': seen.length}, layout(seen)) : null, rest.length ? h('div', {class: 'plain'}, rest.map(plain)) : null].filter(Boolean));
     watch(body);
   };
-  if (hands) {
-    const b = h('button', {class: 'hand glass', type: 'button', 'aria-pressed': String(oneHand), onclick: () => { oneHand = !oneHand; b.setAttribute('aria-pressed', oneHand); document.startViewTransition && !calm ? document.startViewTransition(draw) : draw(); }}, ic('pad'), h('span', {}, h('b', {}, 'أكل بإيد وحدة'), 'وأنا ألعب'));
-    head.append(b);
-  }
+  if (hands) handy(draw);
   if (look === 'big') redraw.push(draw);
   draw();
   return h('section', {class: 'sec s-' + look, id: c.id, 'data-c': c.id}, head, body);
@@ -1256,6 +1279,22 @@ function mark(id, still) {
 const door = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('opened'); door.unobserve(e.target); } }), {rootMargin: '0px 0px -34% 0px'});
 const watch = r => { $$('.see-in', r).forEach(e => lights.observe(e)); $$('.sc,.box', r).forEach(e => { door.observe(e); nearby.observe(e); }); };
 
+// a section nobody sees costs the phone nothing. its height is written down before, so nothing jumps.
+// only for Chrome and the browsers built on it, where this was tried: the phones that need it have one of those
+const RESTS = window.CSS?.supports?.('content-visibility:auto') && /Chrome\//.test(navigator.userAgent);
+let resting = 0, across = innerWidth;
+function rest() {
+  if (!RESTS) return;
+  const all = $$('.sec', $('#body')), turn = ++resting;
+  all.forEach(s => s.classList.remove('rests'));
+  document.fonts.ready.then(() => requestAnimationFrame(() => {
+    if (turn !== resting) return;
+    const tall = all.map(s => s.getBoundingClientRect().height - parseFloat(getComputedStyle(s).paddingTop));
+    all.forEach((s, k) => { s.style.containIntrinsicSize = `auto 1px auto ${tall[k]}px`; s.classList.add('rests'); });
+  }));
+}
+addEventListener('resize', () => { if (across !== innerWidth) { across = innerWidth; rest(); } });
+
 function drawPage() {
   live = []; redraw = [];
   drawHero(); drawTop(); drawAgain();
@@ -1263,7 +1302,7 @@ function drawPage() {
   for (const c of D.cats) { const s = section(c); parts.push(s); if (s && !asked) { asked = true; parts.push(drawPick()); } }
   $('#body').replaceChildren(...parts.filter(Boolean));
   watch($('#body')); if (!sentFor && D.items.some(i => !i.photo && hasPic(i))) loadArt();
-  drawDock(); drawFoot(); paint();
+  drawDock(); drawFoot(); paint(); rest();
   where_.disconnect(); [$('#hero'), ...$$('.sec', $('#body'))].forEach(s => where_.observe(s));
 }
 function drawTop() {
@@ -1281,7 +1320,7 @@ function drawDock() {
   const cats = D.cats.filter(c => D.items.some(i => i.cat === c.id));
   now = spot = null;
   for (const c of cats) { const i = D.items.find(i => i.cat === c.id && !i.off && hasPic(i)); if (i?.photo) new Image().src = picOf(i, 180); }
-  $('#dock').replaceChildren(h('div', {class: 'nav glass'}, h('div', {class: 'cats'}, h('span', {class: 'coin'}, h('span', {class: 'w'})), cats.map(c => h('button', {type: 'button', 'data-c': c.id, onclick: () => go(c.id)}, c.name)))),
+  $('#dock').replaceChildren(h('div', {class: 'nav glass'}, h('div', {class: 'cats'}, h('span', {class: 'coin'}, h('span', {class: 'w'})), cats.map(c => h('button', {type: 'button', 'data-c': c.id, onclick: () => go(c.id)}, whole(c))))),
     h('button', {class: 'tray', id: 'tray', type: 'button', 'aria-label': 'شوف طلبك', onclick: openOrder}, h('span', {class: 'c', id: 'cnt'}), h('span', {class: 's'}, 'طلبك', h('span', {class: 'num', id: 'sum'}))));
   new ResizeObserver(() => now && mark(now, true)).observe($('.cats'));
 }
