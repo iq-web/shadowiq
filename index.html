@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BjjgTr2EI9LfTxeKl9ItIq7tts7tQ04TqWUHimCa3Uk=' 'sha256-1d+nLrs4Wz+f0Ag6/hDFVFj/lUAuUx2MdQKl02vsl6Y=' 'sha256-QJPa7KN7MDCxOJIMD6+EW8yb1GmCwpl1xMkQbscCtk0=' 'sha256-fIDCu+9qi2CLGUalYyImTU6/3qzT8a0HfTagiToJdu8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src 'self' https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BjjgTr2EI9LfTxeKl9ItIq7tts7tQ04TqWUHimCa3Uk=' 'sha256-1d+nLrs4Wz+f0Ag6/hDFVFj/lUAuUx2MdQKl02vsl6Y=' 'sha256-XyxbcRkjQjHk7e/todZ6HJ77Q10ihnHOblE6s+lotdc=' 'sha256-G5rsMDhPrR9ZMx7qTeP74FbLtKyaFxIfF7nHt27dulM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src 'self' https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شادو | المنيو</title>
 <meta name="description" content="منيو شادو گيمنگ كافيه. اختار، ودز طلبك بالواتساب، ويجيك لمكانك.">
@@ -866,7 +866,8 @@ async function loadArt(turn = 0) {
 const GLOW = {mshadow: '47,107,255', msun: '255,140,40', mmango: '255,190,50', mhamz: '255,60,92', mxmas: '60,210,110', hkeng: '206,122,40', hkapp: '255,48,54', hkcit: '255,146,30', hkshadow: '47,120,255', hkgum: '255,96,176', hklem: '190,232,40', hkmint: '30,206,120', hkgrape: '150,70,240', hkcake: '240,184,96', fenjan: '220,110,60'};
 const glow = i => `--c:${GLOW[artOf(i)] || '120,184,255'}`;
 const bits = (n, tag = 'i') => Array.from({length: n}, () => h(tag));
-const perShelf = n => { const w = wide.matches && innerWidth > 1000 ? 5 : tablet.matches ? 4 : 3; return n % w === 1 && n > 1 && w > 3 ? w - 1 : w; };
+// as many as the screen has room for, but rather full shelves than one glass alone on the last
+const perShelf = n => { const w = wide.matches && innerWidth > 1000 ? 5 : tablet.matches ? 4 : 3; let best = w; for (let k = w; k >= 3; k--) if ((n % k || k) / k > (n % best || best) / best) best = k; return Math.min(best, Math.max(3, n)); };
 function shelves(items, each = tile) {
   const n = perShelf(items.length), out = [];
   for (let k = 0; k < items.length; k += n) out.push(h('div', {class: 'shelf'}, h('div', {class: 'set', style: `--n:${n}`}, items.slice(k, k + n).map(i => { const t = each(i); t.style.cssText = glow(i); return t; })), h('div', {class: 'edge'})));
@@ -914,7 +915,7 @@ const SCENE = {
       const p = photo(i, 560), old = [...views.children]; p.classList.add('v'); views.append(p); setTimeout(() => old.forEach(o => o.remove()), 520);
       pipe.style.cssText = glow(i); $$('.fv', box).forEach(r => r.classList.toggle('on', r.dataset.i === i.id));
     };
-    const box = h('div', {class: 'sc lounge'}, pipe, h('div', {class: 'fvs'}, items.map(i => { const b = buyItem(i, null), r = h('article', {class: 'fv' + (i.off ? ' out' : ''), 'data-i': i.id, style: glow(i), onclick: () => show(i)}, heads.includes(i) ? h('span', {class: 'gem pic'}, photo(i, 200)) : h('span', {class: 'gem'}), h('div', {class: 'tx'}, h('h3', {}, i.name), price(i.price)), b); return r; })));
+    const box = h('div', {class: 'sc lounge'}, pipe, h('div', {class: 'fvs'}, items.map(i => { const b = buyItem(i, views), r = h('article', {class: 'fv' + (i.off ? ' out' : ''), 'data-i': i.id, style: glow(i), onclick: () => show(i)}, heads.includes(i) ? h('span', {class: 'gem pic'}, photo(i, 200)) : h('span', {class: 'gem'}), h('div', {class: 'tx'}, h('h3', {}, i.name), price(i.price)), b); return r; })));
     // the hookah takes the colour of the flavour in the middle of the screen
     const mid = new IntersectionObserver(es => { const e = es.find(e => e.isIntersecting); if (e) show(items.find(i => i.id === e.target.dataset.i)); }, {rootMargin: '-42% 0px -50% 0px'});
     $$('.fv', box).forEach(r => mid.observe(r)); show(items.find(i => !heads.includes(i)) || items[0]);
@@ -970,7 +971,7 @@ function buyer(get, plus, minus, cls = '') {
   draw(); box.draw = draw;
   return box;
 }
-const buyItem = (i, p, cls) => { if (i.off) return h('span', {class: 'gone'}, 'خلص اليوم'); const b = buyer(() => qty(i.id), () => change({id: i.id, no: []}, 1, $('.m', p)), () => less(i.id), cls); live.push(b); return b; };
+const buyItem = (i, p, cls) => { if (i.off) return h('span', {class: 'gone'}, 'خلص اليوم'); const b = buyer(() => qty(i.id), () => change({id: i.id, no: []}, 1, p && $('.m', p)), () => less(i.id), cls); live.push(b); return b; }; // p: the picture that flies to the order, if there is one
 
 function fly(src, done) {
   const a = src?.getBoundingClientRect(), d = $('#dock').getBoundingClientRect();
