@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p7IIs4rvBFWMuQ6eAx4agsgf3h+U8Iu/roJKhUMgNqc=' 'sha256-SnIeeUz0PeOGyGKE97uRbTnE1r6H5BjAYE060Iv0Qaw=' 'sha256-3+jpeztbCUBOB3UVbZwFczbYeUzqyDY71cP7cVfAD8w=' 'sha256-MpOYTuvkVXuoP/ciNFd2C8FALwa0rVa/aJt120mKKIY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p7IIs4rvBFWMuQ6eAx4agsgf3h+U8Iu/roJKhUMgNqc=' 'sha256-SnIeeUz0PeOGyGKE97uRbTnE1r6H5BjAYE060Iv0Qaw=' 'sha256-3+jpeztbCUBOB3UVbZwFczbYeUzqyDY71cP7cVfAD8w=' 'sha256-/d/eXeuw7jydoS6U/KfEJcBoKIR7WBT0TniF1IgLVx8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شادو | إدارة المنيو</title>
 <meta name="robots" content="noindex">
@@ -466,7 +466,7 @@ main{position:relative;z-index:1}
 .more{width:100%;margin-top:2.125rem}
 .grp{padding-top:2.125rem}
 .grp>header{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.375rem}
-.grp>header .chip{min-height:2.75rem;font-size:var(--f2);padding:0 .875rem}
+.grp>header .chip{flex:none;white-space:nowrap;min-height:2.75rem;font-size:var(--f2);padding:0 .875rem}
 .ar{display:grid;grid-template-columns:4.875rem minmax(0,1fr) auto;align-items:center;column-gap:.875rem;border-top:1px solid var(--line);padding:.75rem 0}
 .ar .go,.mr .go{display:block;transition:transform .3s var(--pop)}
 .ar .go:active,.mr .go:active{transform:scale(.93)}
@@ -1036,7 +1036,7 @@ function bulk() {
 const LOOKS = [['big', 'صور كبار'], ['fridge', 'ثلاجة'], ['rows', 'قائمة']];
 function editCat(c) {
   const fresh = !c, x = c ? {...c} : {id: 'c' + uid(), name: '', look: 'big'};
-  const name = part('اسم القسم', '', field(x.name, v => { x.name = v; }, {placeholder: 'مثلاً: المعجنات', maxlength: '14'}));
+  const name = part('اسم القسم', '', field(x.name, v => { x.name = v; }, {placeholder: 'مثلاً: المعجنات', maxlength: '26'}));
   const looks = h('div', {class: 'chips'}, LOOKS.map(([k, t]) => chip(t, x.look === k, b => { x.look = k; $$('.chip', looks).forEach(q => q.setAttribute('aria-pressed', q === b)); })));
   const move = d => { const o = D.cats[D.cats.indexOf(c) + d]; if (!o) return toast(d < 0 ? 'هو أول قسم' : 'هو آخر قسم'); swap(D.cats, c, o); save(d < 0 ? 'تقدّم' : 'تأخّر'); view(); };
   showSheet(() => [h('div', {}, h('h2', {}, fresh ? 'قسم جديد' : 'تعديل القسم'), name, part('شلون يطلع؟', '', looks),
