@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BjjgTr2EI9LfTxeKl9ItIq7tts7tQ04TqWUHimCa3Uk=' 'sha256-1d+nLrs4Wz+f0Ag6/hDFVFj/lUAuUx2MdQKl02vsl6Y=' 'sha256-XyxbcRkjQjHk7e/todZ6HJ77Q10ihnHOblE6s+lotdc=' 'sha256-G5rsMDhPrR9ZMx7qTeP74FbLtKyaFxIfF7nHt27dulM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src 'self' https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BjjgTr2EI9LfTxeKl9ItIq7tts7tQ04TqWUHimCa3Uk=' 'sha256-1d+nLrs4Wz+f0Ag6/hDFVFj/lUAuUx2MdQKl02vsl6Y=' 'sha256-37oqjilSMlwSuc34mRfWxWkSTqmLfjMjd59RsCpUv1g=' 'sha256-G5rsMDhPrR9ZMx7qTeP74FbLtKyaFxIfF7nHt27dulM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src 'self' https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شادو | المنيو</title>
 <meta name="description" content="منيو شادو گيمنگ كافيه. اختار، ودز طلبك بالواتساب، ويجيك لمكانك.">
@@ -495,7 +495,8 @@ main{position:relative;z-index:1}
 .cl{display:flex;flex-direction:column;min-width:0}
 .cl h3{font-weight:700;font-size:var(--f3);line-height:1.3;margin-top:.875rem}
 .cl p{font-size:var(--f1);line-height:1.5;color:var(--dim)}
-.bp{display:flex;align-items:center;justify-content:space-between;gap:.375rem;margin-top:auto;padding-top:.25rem;min-height:3.625rem}
+.bp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem;margin-top:auto;padding-top:.25rem;min-height:3.625rem}
+.bp .step{height:2.875rem}.bp .step button{width:1.9375rem;height:2.875rem}.bp .step b{min-width:1.25rem}
 .bp .p,.szl .p{color:var(--core)}
 .stand{position:relative}
 .pass .stand{padding:0 6% .5rem}
@@ -568,7 +569,7 @@ main{position:relative;z-index:1}
 .slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem .875rem}
 .slots .tile{position:relative}
 .slots .fr{padding:.25rem 12% .75rem}
-.code{position:absolute;z-index:6;top:0;right:0;padding:.3125rem .5rem .25rem;border-radius:.4375rem;background:#05070b;color:#ff5a4a;font:700 var(--f2)/1 var(--d);direction:ltr;box-shadow:inset 0 0 0 1px rgba(255,90,74,.4)}
+.code{position:absolute;z-index:6;top:0;left:0;padding:.3125rem .5rem .25rem;border-radius:.4375rem;background:#05070b;color:#ff5a4a;font:700 var(--f2)/1 var(--d);direction:ltr;box-shadow:inset 0 0 0 1px rgba(255,90,74,.4)}
 .coil{position:absolute;z-index:2;inset:auto 0 0;height:2.25rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 36'%3E%3Cpath d='M1 33C1 12 6 3 11 3s10 9 10 30' fill='none' stroke='%23364356' stroke-width='3.600'/%3E%3Cpath d='M1 33C1 12 6 3 11 3s10 9 10 30' fill='none' stroke='%23d5dfeb' stroke-width='1.700'/%3E%3C/svg%3E") 50% 0/1.375rem 100% repeat-x,linear-gradient(180deg,transparent 88%,#8c99aa 88%,#2b3441);pointer-events:none}
 .flap{height:2.75rem;margin:.875rem 16% .125rem;border-radius:.75rem;background:linear-gradient(180deg,#05070b 22%,#1c2431 23%,#0c1119);box-shadow:inset 0 3px 8px #000,0 1px 0 rgba(255,190,190,.5)}
 .vend .win_{opacity:.4}.vend.opened .win_{opacity:1;animation:neon 1.100s backwards}
@@ -579,7 +580,6 @@ main{position:relative;z-index:1}
 .lat .stand{grid-row:1/-1;grid-column:1}
 .lat .cl:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}.lat .cl:nth-child(even) .stand{grid-column:2}.lat .cl:nth-child(even)>:not(.stand){grid-column:1}
 .lat .cl>h3{grid-row:2;grid-column:2;font-weight:800;font-size:var(--f5);line-height:1.2;margin:0}.lat .cl>p{display:none}.lat .bp{grid-row:3;grid-column:2;margin:0}
-.lat .bp .p{font-size:var(--f5)}
 .lat .stand::before{content:'';position:absolute;inset:-4%;background:radial-gradient(50% 50% at 50% 50%,rgba(255,196,128,.26),transparent)}
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.lat .shot .ph{animation:cup linear both!important;animation-timeline:view()!important}@keyframes cup{from{transform:rotate(-26deg) scale(.9)}50%{transform:none}to{transform:rotate(26deg) scale(.96)}}}}
 
@@ -617,6 +617,7 @@ main{position:relative;z-index:1}
   .grate{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 1.25rem}
   .cafe .grate{grid-template-columns:repeat(4,minmax(0,1fr))}
   .slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lat .bp .p{font-size:var(--f5)}
   .lat{grid-template-columns:repeat(3,minmax(0,1fr))}.lat .cl,.lat .cl:nth-child(even){display:flex}.lat .cl>h3{margin-top:.75rem}
   .many{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
   .lounge{grid-template-columns:minmax(0,40%) minmax(0,1fr);max-width:46rem;margin:auto;gap:2rem}
@@ -839,7 +840,7 @@ artOf = i => {
 
 /* all drawings come in one file and appear one after the other while it arrives */
 const ART = {}, wanted = {};
-artTo = (m, k) => { if (ART[k]) m.src = ART[k]; else (wanted[k] ||= []).push(m); };
+artTo = (m, k) => { if (ART[k]) m.src = ART[k]; else (wanted[k] = wanted[k] || []).push(m); };
 let sentFor = false;
 async function loadArt(turn = 0) {
   sentFor = true;
