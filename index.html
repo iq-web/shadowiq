@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BjjgTr2EI9LfTxeKl9ItIq7tts7tQ04TqWUHimCa3Uk=' 'sha256-gA/ew0T+neSQAHEAm6OgjRFdvEEIRADl4EduBLXikdk=' 'sha256-e0e1ToWJ1YdIGoVOo7LpPbqr/2Q9FIKrVTZkUPk43Q0=' 'sha256-lj28XdJgT87ARtlomWQXduTfGp57WFinLteCIJXas3Y='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src 'self' https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BjjgTr2EI9LfTxeKl9ItIq7tts7tQ04TqWUHimCa3Uk=' 'sha256-lIMEFj+Z588dQWsQkClduO687f5yuUibTgNciAEQj/4=' 'sha256-/dsg8bC+wru5B15Bqtj87U2lgQaClLzhUYUUEsTXnLQ=' 'sha256-AhpiJkCCZqQhKt6rqa3oj9KgiK7aVu9/VZ/sij4fJK8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src 'self' https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شادو | المنيو</title>
 <meta name="description" content="منيو شادو گيمنگ كافيه. اختار، ودز طلبك بالواتساب، ويجيك لمكانك.">
@@ -634,31 +634,30 @@ main{position:relative;z-index:1}
 @media (max-width:350px){.many{gap:0 .625rem}.many h3{font-size:var(--f4)}.lounge{grid-template-columns:minmax(0,31%) minmax(0,1fr);gap:.5rem}.gem{width:.875rem;height:.875rem}.fv{gap:.5rem}}
 .lean .steam i:nth-child(n+3),.lean .smoke i:nth-child(n+4){display:none}
 
-/* somebody who comes when called: his name behind the counter, his picture, and a bell to press */
+/* somebody who comes when called: his name and the sign that he is there, his picture with nothing on it, and a bell on a counter beside what he does */
+.ph.lit .m,.th.lit img{filter:brightness(var(--lift));transition:filter .5s}.ph.lit .e{filter:brightness(calc(var(--lift)*.8)) saturate(1.2) blur(1.2px)}
 .s-call{--glow:rgba(74,118,255,.24)}
-.call{--all:calc(100vw - 2*var(--pad));--take:7.25rem;display:grid;grid-template-columns:minmax(0,1fr)}.alone_{--take:.5rem}
-.call h2{display:contents;font-weight:800}
-.who{grid-area:1/1;z-index:3;justify-self:start;white-space:nowrap;font-size:min(7.75rem,calc((var(--all) - var(--take))/var(--w,2)));line-height:1.05;margin:-.12em 0 -.62em;padding:.12em .04em .42em;color:#f3f8ff;
-  background:linear-gradient(104deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) 160% 0/260% 100% no-repeat,linear-gradient(180deg,#fff 30%,#dcebff 47%,#8fbaff 60%,#3f82ff 76%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 .012em 0 #b9d2ff) drop-shadow(0 .02em 0 #355c9f) drop-shadow(0 .05em .09em rgba(2,6,14,.75))}
-.here{--g:1.25rem;grid-area:1/1;z-index:3;align-self:end;justify-self:end;display:flex;align-items:center;gap:.5625rem;height:2.5rem;padding:0 .8125rem 0 .9375rem;margin-bottom:.75rem;font:700 var(--f3)/1 var(--d);color:#eafff1}
+.call{--all:calc(100vw - 2*var(--pad));--take:7.5rem;--bell:8.5rem;--side:calc(var(--all) - var(--bell) - .75rem);display:grid;grid-template-columns:minmax(0,1fr)}.alone_{--take:.75rem}
+.call h2{display:flex;align-items:center;gap:.875rem;min-width:0;font-weight:800}
+.who{flex:none;white-space:nowrap;font-size:min(calc(var(--big)*1.25),calc((var(--all) - var(--take))/var(--w,2)));line-height:1.5;padding:0 .04em .14em;margin-bottom:-.06em;color:#f3f8ff;
+  background:linear-gradient(104deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) 160% 0/260% 100% no-repeat,linear-gradient(180deg,#fff 36%,#dcebff 52%,#8fbaff 65%,#3f82ff 81%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .014em 0 #b9d2ff) drop-shadow(0 .024em 0 #355c9f) drop-shadow(0 .05em .09em rgba(2,6,14,.75))}
+.here{--g:1.25rem;flex:none;display:flex;align-items:center;gap:.5625rem;height:2.5rem;padding:0 .8125rem 0 .9375rem;margin-bottom:.5rem;font:700 var(--f3)/1 var(--d);color:#eafff1}
 .here i{position:relative;width:.6875rem;height:.6875rem;border-radius:50%;background:#2fe06a;box-shadow:0 0 .875rem #2fe06a}
 .here i::before,.here i::after{content:'';position:absolute;inset:0;border-radius:50%;background:#2fe06a;opacity:0;animation:here 2.6s ease-out infinite}
 .here i::after{animation-delay:.5s}
 @keyframes here{0%{transform:none;opacity:.55}70%,100%{transform:scale(3.4);opacity:0}}
 .shut .here{color:var(--dim)}.shut .here i{background:#6f7d92;box-shadow:none}.shut .here i::before,.shut .here i::after{display:none}
-.face{grid-area:2/1;z-index:1;position:relative}
-.face .ph{--e:.6875rem;--r:2rem;border-radius:var(--r) var(--r) 0 0;animation:none}
-.face .ph:not(.drawn) .m{filter:brightness(1.36) contrast(.97) saturate(1.04)}
-.face::after{content:'';position:absolute;inset:0;border-radius:2rem 2rem 0 0;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,15,.72),rgba(5,8,15,.2) 18%,transparent 30%),linear-gradient(0deg,rgba(5,8,15,.94) 5%,rgba(5,8,15,.5) 24%,transparent 46%),radial-gradient(70% 70% at 0 66%,rgba(47,107,255,.32),transparent),radial-gradient(40% 46% at 100% 40%,rgba(255,42,42,.13),transparent)}
-.does{grid-area:2/1;z-index:3;align-self:end;justify-self:start;max-width:calc(100% - 9.5rem);padding:0 1.25rem 2.875rem 0;font-size:max(1.5rem,min(3.125rem,calc(var(--all)*.95/var(--v,4)),calc((var(--all) - 10.75rem)/var(--u,2))));line-height:1.12;color:#f3f8ff;text-shadow:0 .06em .24em rgba(2,6,14,.9)}
+.face{margin-top:.375rem}
+.face .ph{--e:.625rem;--r:2rem;animation:none}
+/* what he does stands in one line beside the bell where that is still big enough to read, otherwise in several lines and bigger */
+.does{--one:min(2.5rem,calc(var(--side)*.97/var(--v,4)));align-self:center;max-width:var(--side);padding:1.375rem 0 1.75rem;font-weight:800;font-size:max(1.5rem,min(2.875rem,calc(var(--side)/var(--u,2)),calc(var(--one) + 10rem - clamp(0rem,calc((var(--one) - 1.875rem)*999),10rem))));line-height:1.12;color:#f3f8ff}
 .does b{position:relative;display:inline-block;font-weight:800;color:#fff}
 .dash{position:absolute;left:-3%;bottom:-.37em;width:106%;height:.3em;overflow:visible;fill:var(--red);filter:drop-shadow(0 0 .22em rgba(255,42,42,.8))}
-.desk{grid-area:3/1;z-index:4;position:relative;margin:-1.125rem -.5rem 0}
+.desk{z-index:4;position:relative;margin:0 -.5rem}.brief_ .desk{margin-top:var(--bell)}.brief_ .bell{left:calc(50% - var(--bell)/2)}
 .desk::before{content:'';position:absolute;z-index:1;inset:0 0 auto;height:1.625rem;clip-path:polygon(2.4% 0,97.6% 0,100% 100%,0 100%);background:linear-gradient(90deg,transparent 8%,rgba(120,176,255,.30) 24%,transparent 46%),linear-gradient(180deg,#0c1220,#223250)}
 .desk::after{content:'';position:absolute;z-index:1;inset:1.625rem 0 auto;height:.5rem;border-radius:0 0 .25rem .25rem;background:linear-gradient(180deg,#dcebff,#6e93cc 22%,#24385c 60%,#0c1424);box-shadow:0 .1875rem 0 #2f8bff,0 .25rem 1.125rem .125rem rgba(47,139,255,.85)}
 .front{position:relative;margin:0 .5rem;top:1.625rem;margin-bottom:1.625rem;padding:1rem 1.125rem .75rem;border-radius:0 0 1.75rem 1.75rem;background:radial-gradient(76% 5rem at 50% .5rem,rgba(47,139,255,.42),transparent),repeating-linear-gradient(90deg,rgba(170,205,255,.05) 0 1px,transparent 1px 1.25rem),linear-gradient(180deg,#0d1728,#070b14);box-shadow:inset 0 0 0 1px rgba(140,190,255,.14),0 34px 60px -30px #000}
-.bare_ .face{min-height:12rem;border-radius:2rem 2rem 0 0;background:radial-gradient(70% 90% at 50% 20%,#1c3767,#0a1120);box-shadow:inset 0 1.500px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(214,236,255,.14)}
 .ask{display:flex;align-items:center;gap:.75rem;padding:.75rem 0}.ask .tx{flex:1}.ask .th{flex:none;width:3.5rem;height:3.5rem;border-radius:1rem;overflow:hidden}
 .ask+.ask{border-top:1px solid rgba(140,190,255,.16)}
 .ask .tx{min-width:0}
@@ -667,7 +666,7 @@ main{position:relative;z-index:1}
 .ask .p{font-size:var(--f5);margin-top:.25rem;color:var(--core)}
 .ask.out .tx{opacity:.5}
 .ask .add{width:3.75rem;height:3.75rem}
-.bell{position:absolute;z-index:3;left:.25rem;bottom:calc(100% - 1.875rem);width:9.25rem}
+.bell{position:absolute;z-index:3;left:.25rem;bottom:calc(100% - 1.875rem);width:var(--bell)}
 .bell img{position:relative;width:100%;transform-origin:50% 90%}
 .bell::before{content:'';position:absolute;inset:auto 6% 1%;height:1.375rem;background:radial-gradient(50% 50% at 50% 50%,rgba(2,4,9,.95),rgba(2,4,9,.6) 60%,transparent)}
 .wave{position:absolute;left:50%;top:48%}
@@ -689,19 +688,16 @@ main{position:relative;z-index:1}
 .call:not(.opened) .bell img{transform:translateY(-3.5rem);opacity:0}
 .call .here{transition-delay:.28s;transition-timing-function:var(--pop)}.call .does{transition-delay:.4s}.call .bell img{transition-delay:.55s;transition-timing-function:cubic-bezier(.3,1.5,.6,1)}
 @media (min-width:600px),(min-width:520px) and (min-aspect-ratio:11/10){
-  .call{--all:calc(min(100vw,73.75rem) - 2*var(--pad));--wide:min(25rem,calc(62*var(--h)),calc(var(--all)*.46));--bell:min(11.5rem,calc(var(--wide)*.46));grid-template-columns:var(--wide) minmax(0,1fr)}
-  .face{grid-area:1/1;min-height:var(--wide)}
-  .face .shot,.face .ph{height:100%;aspect-ratio:auto}
-  .face::after{background:linear-gradient(0deg,rgba(5,8,15,.85) 4%,transparent 30%),radial-gradient(70% 70% at 0 66%,rgba(47,107,255,.34),transparent),radial-gradient(40% 46% at 100% 40%,rgba(255,42,42,.13),transparent)}
-  .call h2{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;grid-area:1/2;z-index:3;min-width:0;margin-inline-start:-4.5rem;padding-bottom:2.75rem}
-  .who{order:2;font-size:min(calc(var(--wide)*.54),calc((var(--all) - var(--wide) + 3.5rem)/var(--w,2)));margin:-.12em 0 -.24em}
-  .here{order:1;align-self:flex-start;margin:0 5.25rem .25rem 0}
-  .does{order:3;align-self:flex-start;max-width:none;padding:0 5.25rem 0 0;font-size:max(1.5rem,min(4rem,calc(var(--wide)*.2),calc((var(--all) - var(--wide) - var(--bell) - 3.5rem)/var(--v,4))))}
-  .desk{grid-area:2/1/3/3}
-  .bell{left:1.5rem;width:var(--bell)}
+  .call{--all:calc(min(100vw,73.75rem) - 2*var(--pad));--wide:min(25rem,calc(62*var(--h)),calc(var(--all)*.46));--gap:2.25rem;--bell:min(11rem,calc(var(--wide)*.44));--side:calc(var(--all) - var(--wide) - var(--gap) - var(--bell) - 1.5rem);grid-template:1fr 1fr auto/var(--wide) minmax(0,1fr);column-gap:var(--gap)}
+  .who{font-size:min(calc(var(--big)*1.35),calc(var(--wide)*.3),calc((var(--all) - var(--wide) - var(--gap) - var(--take))/var(--w,2)))}
+  .call h2{grid-area:1/2;align-self:end}
+  .face{grid-area:1/1/3/2;margin:0 0 1.25rem}
+  .does{grid-area:2/2;align-self:start;padding:0;font-size:max(1.5rem,min(4rem,calc(var(--wide)*.17),calc(var(--side)/var(--u,2))))}
+  .desk{grid-area:3/1/4/3}.brief_ .desk{margin-top:0}
+  .bell,.brief_ .bell{left:1.25rem}
   .front{padding-inline:2rem}
-  .brief_ h2{justify-content:center}
-  .bare_{--wide:min(19rem,calc(50*var(--h)))}.bare_ .face{display:none}.bare_ h2{grid-area:1/1/2/3;margin-inline-start:0;min-height:12rem}.bare_ .here{margin-right:.25rem}.bare_ .does{padding-right:.25rem}
+  .brief_ h2{grid-area:1/2/3/3;align-self:center}
+  .bare_{--wide:0rem;--gap:0rem;--bell:9.5rem;grid-template:auto auto auto/minmax(0,1fr)}.bare_ .who{font-size:min(calc(var(--big)*1.35),calc((var(--all) - var(--take))/var(--w,2)))}.bare_ h2,.bare_.brief_ h2{grid-area:1/1}.bare_ .does{grid-area:2/1;padding-bottom:2.25rem;font-size:max(1.5rem,min(3.5rem,calc(var(--side)/var(--u,2))))}.bare_ .desk{grid-area:3/1}.bare_.brief_ .desk{margin-top:6.5rem}
 }
 </style>
 </head>
@@ -810,14 +806,14 @@ function photo(i, w = 560, lazy = true) {
   const box = h('span', {class: 'ph'}), none = () => { box.className = 'ph none'; box.replaceChildren(eyesSvg('')); };
   if (!i || !hasPic(i)) { none(); return box; }
   const src = picOf(i, w), m = i.photo ? picture(src, 'm', lazy) : drawing(i, 'm');
-  m.onload = () => box.classList.add('ok'); m.onerror = none;
+  m.onload = () => { box.classList.add('ok'); if (i.photo && typeof lightUp === 'function') lightUp(i, src, box); }; m.onerror = none;
   if (i.photo) box.append(picture(src, 'e', lazy)); else { box.classList.add('drawn'); artTo(m, artOf(i)); }
   box.append(m, h('i'));
   return box;
 }
 function thumb(i, w = 160) {
   const box = h('span', {class: 'th'});
-  if (i && hasPic(i)) { const m = i.photo ? picture(picOf(i, w), '') : drawing(i, ''); m.onerror = () => box.replaceChildren(eyesSvg('')); if (!i.photo) { box.classList.add('drawn'); artTo(m, artOf(i)); } box.append(m); } else box.append(eyesSvg(''));
+  if (i && hasPic(i)) { const m = i.photo ? picture(picOf(i, w), '') : drawing(i, ''); m.onerror = () => box.replaceChildren(eyesSvg('')); if (i.photo && typeof lightUp === 'function') m.onload = () => lightUp(i, m.src, box); if (!i.photo) { box.classList.add('drawn'); artTo(m, artOf(i)); } box.append(m); } else box.append(eyesSvg(''));
   return box;
 }
 // everything inside an offer, every photo whole: a big one, and the others in a column beside it
@@ -986,6 +982,21 @@ const WHO = /^(.+?)\s+(موجود[هة]?|حاضر[هة]?)(?:\s+(.+))?$/;
 const whoIs = c => { const m = c.name.trim().match(WHO); return m ? {who: m[1], here: m[2], does: m[3] || ''} : {who: c.name.trim(), here: '', does: ''}; };
 // how wide a word is, in parts of its size: so that every name fills its place and none sticks out
 const inkOf = t => { const x = inkOf.x || (inkOf.x = document.createElement('canvas').getContext('2d')); x.font = '800 100px Changa, sans-serif'; return Math.max(.5, x.measureText(t).width / 100).toFixed(2); };
+// the photo of a person is often taken in the evening. a dark one is lit up wherever it stands, a bright one stays as it is
+const LIT = {};
+const lightOf = src => new Promise(done => {
+  const m = new Image(); m.crossOrigin = 'anonymous'; m.onerror = () => done(1.5);
+  m.onload = () => { try {
+    const n = 24, c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = n; x.drawImage(m, 0, 0, n, n);
+    const d = x.getImageData(0, 0, n, n).data, all = []; for (let k = 0; k < d.length; k += 4) all.push((d[k] * .3 + d[k + 1] * .59 + d[k + 2] * .11) / 255);
+    done(Math.min(2.25, Math.max(1, .36 / all.sort((a, b) => a - b)[all.length * .9 | 0])));
+  } catch { done(1.5); } };
+  m.src = src;
+});
+function lightUp(i, src, el) {
+  if (!whoIs(D.cats.find(c => c.id === i.cat) || {name: ''}).here) return;
+  (LIT[i.photo] = LIT[i.photo] || lightOf(src)).then(n => { if (n > 1.05) { el.style.setProperty('--lift', n.toFixed(2)); el.classList.add('lit'); } });
+}
 // the sound of a bell on a counter, made on the spot, soft, and only when somebody presses it
 let air = null;
 function ding() {
@@ -1019,8 +1030,9 @@ const SCENE = {
     const ring = loud => { bell.classList.remove('rung'); void bell.offsetWidth; bell.classList.add('rung'); if (loud) { ding(); buzz(18); } };
     const bell = h('button', {class: 'bell', type: 'button', 'aria-label': first.name, onclick: () => { ring(true); if (first.off) toast('خلص اليوم'); else if (!qty(first.id)) change({id: first.id, no: []}, 1, p && $('.m', p)); }}, h('span', {class: 'wave'}, bits(3)), pic);
     const box = h('div', {class: 'sc call' + (within(D.shop.open, D.shop.close) ? '' : ' shut') + (here ? '' : ' alone_') + (last ? '' : ' brief_') + (seen ? '' : ' bare_')},
-      h('h2', {}, h('span', {class: 'who'}, who), here ? [' ', h('span', {class: 'here glass'}, h('i'), here)] : null, last ? [' ', h('span', {class: 'does'}, words.map(w => [h('span', {}, w), ' ']), h('b', {}, last, line))] : null),
-      h('div', {class: 'face'}, seen ? shot(seen, p) : null),
+      h('h2', {}, h('span', {class: 'who'}, who), here ? [' ', h('span', {class: 'here glass'}, h('i'), here)] : null),
+      seen ? h('div', {class: 'face'}, shot(seen, p)) : null,
+      last ? h('p', {class: 'does'}, words.map(w => [h('span', {}, w), ' ']), h('b', {}, last, line)) : null,
       h('div', {class: 'desk', onclick: e => e.target.closest('.add') && ring(true)}, bell, h('div', {class: 'front'}, items.map(i => h('article', {class: 'ask' + (i.off ? ' out' : '')}, i.photo && i !== seen ? thumb(i, 200) : null, h('div', {class: 'tx'}, h('h3', {}, i.name), i.note ? h('p', {}, i.note) : null, price(i.price)), buyItem(i, p))))));
     const fit = () => { box.style.setProperty('--w', inkOf(who)); box.style.setProperty('--v', inkOf(does || ' ')); box.style.setProperty('--u', Math.max(...(does || ' ').split(/\s+/).map(inkOf))); };
     fit(); document.fonts?.load?.('800 100px Changa', c.name).then(fit, () => {}); // once more when the font is there, however slow the internet is
@@ -1099,6 +1111,7 @@ function fly(src, done) {
   if (calm || !a?.width) return done();
   const c = src.cloneNode(); c.className = 'fly'; c.removeAttribute('loading');
   c.style.cssText = `left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;
+  if (src.parentNode.classList.contains('lit')) c.style.filter = getComputedStyle(src).filter;
   document.body.append(c);
   const x = d.left + d.height - a.left - a.width / 2, y = d.top + d.height / 2 - a.top - a.height / 2;
   c.animate([{transform: 'none', opacity: 1, easing: 'cubic-bezier(.2,.7,.4,1)'}, {transform: `translate(${x * .22}px,${Math.min(-46, y * .12)}px) scale(.82) rotate(-5deg)`, opacity: 1, offset: .34, easing: 'cubic-bezier(.5,0,.8,.5)'}, {transform: `translate(${x}px,${y}px) scale(${Math.min(.2, d.height * .74 / a.width)}) rotate(9deg)`, opacity: .9}], {duration: 600}).onfinish = () => { c.remove(); done(); };
