@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BjjgTr2EI9LfTxeKl9ItIq7tts7tQ04TqWUHimCa3Uk=' 'sha256-gA/ew0T+neSQAHEAm6OgjRFdvEEIRADl4EduBLXikdk=' 'sha256-3+jpeztbCUBOB3UVbZwFczbYeUzqyDY71cP7cVfAD8w=' 'sha256-/d/eXeuw7jydoS6U/KfEJcBoKIR7WBT0TniF1IgLVx8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src 'self' https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BjjgTr2EI9LfTxeKl9ItIq7tts7tQ04TqWUHimCa3Uk=' 'sha256-gA/ew0T+neSQAHEAm6OgjRFdvEEIRADl4EduBLXikdk=' 'sha256-3+jpeztbCUBOB3UVbZwFczbYeUzqyDY71cP7cVfAD8w=' 'sha256-GP4lyCsyellR5Ace92VmynqJlz5Qor2GoTkdNxSoPv0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src 'self' https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شادو | إدارة المنيو</title>
 <meta name="robots" content="noindex">
@@ -961,7 +961,7 @@ function itemRow(i) {
   return r;
 }
 function itemsView() {
-  return [D.items.length ? null : h('p', {class: 'hello'}, h('b', {}, 'المنيو فارغ. ابدي من هنا'), 'صوّر الأكل بموبايلك، وبعدها دوس «ضيف هواي سوه» واختار كل الصور مرة وحدة.'), h('div', {class: 'duo'}, h('button', {class: 'cta', type: 'button', onclick: () => editItem()}, ic('plus'), 'ضيف صنف'), h('button', {class: 'cta soft', type: 'button', onclick: bulk}, ic('list'), 'ضيف هواي سوه')),
+  return [waWrong(D.shop.wa) ? h('p', {class: 'hello'}, h('b', {}, 'رقم الواتساب غلط، الطلبات ما توصلك'), 'دوس «المحل» جوه، واكتب الرقم من جديد.') : null, D.items.length ? null : h('p', {class: 'hello'}, h('b', {}, 'المنيو فارغ. ابدي من هنا'), 'صوّر الأكل بموبايلك، وبعدها دوس «ضيف هواي سوه» واختار كل الصور مرة وحدة.'), h('div', {class: 'duo'}, h('button', {class: 'cta', type: 'button', onclick: () => editItem()}, ic('plus'), 'ضيف صنف'), h('button', {class: 'cta soft', type: 'button', onclick: bulk}, ic('list'), 'ضيف هواي سوه')),
     ...D.cats.map(c => { const its = D.items.filter(i => i.cat === c.id); return h('section', {class: 'grp'}, h('header', {}, h('h2', {}, c.name), h('button', {class: 'chip', type: 'button', onclick: () => editCat(c)}, 'عدّل القسم')), its.length ? its.map(itemRow) : h('p', {class: 'lead'}, 'بعد ماكو شي هنا.')); }),
     h('button', {class: 'cta soft more', type: 'button', onclick: () => editCat()}, ic('plus'), 'قسم جديد')];
 }
@@ -1100,10 +1100,14 @@ function newWord() {
   const go = h('button', {class: 'cta full', type: 'button', onclick: async () => { go.disabled = true; err.textContent = ''; try { await ask('pass', {old: old.f.value, pass: next.f.value}); closeSheet(); toast('تغيّرت كلمة السر'); } catch (e) { err.textContent = e.text; } go.disabled = false; }}, 'غيّرها');
   showSheet(() => [h('div', {}, h('h2', {}, 'كلمة سر جديدة'), h('p', {class: 'dim'}, 'باقي الأجهزة تطلع من الإدارة، وتدخل بالجديدة.'), old, next, err), go]);
 }
+// an Iraqi mobile number has 11 digits when it is written with its 07. one more or one less, and no order arrives
+function waWrong(n) { return /^9647/.test(n) ? (n.length === 13 ? '' : `الرقم لازم 11 رقم، وهذا ${n.length - 2}`) : /^\d{11,15}$/.test(n) ? '' : 'الرقم مو كامل'; }
 function shopView() {
   const s = D.shop, f = (k, more) => field(s[k], v => { s[k] = v; }, {onchange: () => save('انحفظ'), ...more}), ltr = {style: 'direction:ltr;text-align:right'};
-  const wa = field('0' + s.wa.replace(/^964/, ''), v => { wa.v = digits(v).replace(/^00/, '').replace(/^0/, '964'); }, {inputmode: 'tel', ...ltr, onchange: () => { if (!/^\d{11,15}$/.test(wa.v || '')) { toast('الرقم مو كامل'); wa.value = '0' + s.wa.replace(/^964/, ''); return; } s.wa = wa.v; save('انحفظ الرقم'); }});
-  return [h('h2', {}, 'معلومات المحل'), part('رقم الواتساب', 'الطلبات تجي عليه', wa), part('الدوام', '', h('div', {class: 'times'}, 'من', f('open', {type: 'time', 'aria-label': 'يفتح'}), 'لحد', f('close', {type: 'time', 'aria-label': 'يسد'}))), part('العنوان', '', f('address', {maxlength: '60'})), part('حساب الانستا', '', f('insta', ltr)), part('رابط الموقع بالخريطة', '', f('map', ltr)),
+  const wa = field('0' + s.wa.replace(/^964/, ''), v => { wa.v = digits(v).replace(/^00/, '').replace(/^0/, '964').replace(/^9640/, '964'); }, {inputmode: 'tel', ...ltr, onchange: () => { if (tell(wa.v || '') || wa.v === s.wa) return; s.wa = wa.v; save('انحفظ الرقم'); }});
+  const wrong = h('p', {class: 'err', role: 'alert', style: 'text-align:start;margin:0'}), tell = n => { const t = waWrong(n); wrong.textContent = t && t + '. ما توصل الطلبات عليه.'; return t; };
+  tell(s.wa);
+  return [h('h2', {}, 'معلومات المحل'), part('رقم الواتساب', 'الطلبات تجي عليه', wa, wrong), part('الدوام', '', h('div', {class: 'times'}, 'من', f('open', {type: 'time', 'aria-label': 'يفتح'}), 'لحد', f('close', {type: 'time', 'aria-label': 'يسد'}))), part('العنوان', '', f('address', {maxlength: '60'})), part('حساب الانستا', '', f('insta', ltr)), part('رابط الموقع بالخريطة', '', f('map', ltr)),
     part('الدخول', '', h('div', {class: 'duo'}, h('button', {class: 'cta soft', type: 'button', onclick: newWord}, ic('key'), 'غيّر كلمة السر'), h('button', {class: 'cta soft', type: 'button', onclick: async () => { if (dirty || busy) return toast('لحظة، بعده دينحفظ'); try { await ask('leave'); } catch {} key = null; mem.set('key', null); gate(); }}, ic('out'), 'اطلع')))];
 }
 

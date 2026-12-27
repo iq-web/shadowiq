@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BjjgTr2EI9LfTxeKl9ItIq7tts7tQ04TqWUHimCa3Uk=' 'sha256-gA/ew0T+neSQAHEAm6OgjRFdvEEIRADl4EduBLXikdk=' 'sha256-08YbafidAKKQphXpZ2Xm0rOlD0iOZ48P7jh+Ly9gfUg=' 'sha256-UaW1oDcR5iRn2PaUAy1FZePT2Jo4SHP5JGFlesek2b0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src 'self' https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BjjgTr2EI9LfTxeKl9ItIq7tts7tQ04TqWUHimCa3Uk=' 'sha256-gA/ew0T+neSQAHEAm6OgjRFdvEEIRADl4EduBLXikdk=' 'sha256-e0e1ToWJ1YdIGoVOo7LpPbqr/2Q9FIKrVTZkUPk43Q0=' 'sha256-lj28XdJgT87ARtlomWQXduTfGp57WFinLteCIJXas3Y='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src 'self' https://bpkulgcrjylrrovlnnuj.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شادو | المنيو</title>
 <meta name="description" content="منيو شادو گيمنگ كافيه. اختار، ودز طلبك بالواتساب، ويجيك لمكانك.">
@@ -633,6 +633,76 @@ main{position:relative;z-index:1}
 @media (max-height:520px) and (min-aspect-ratio:11/10){.pipe{max-width:calc(46*var(--h));top:calc(8*var(--h))}}
 @media (max-width:350px){.many{gap:0 .625rem}.many h3{font-size:var(--f4)}.lounge{grid-template-columns:minmax(0,31%) minmax(0,1fr);gap:.5rem}.gem{width:.875rem;height:.875rem}.fv{gap:.5rem}}
 .lean .steam i:nth-child(n+3),.lean .smoke i:nth-child(n+4){display:none}
+
+/* somebody who comes when called: his name behind the counter, his picture, and a bell to press */
+.s-call{--glow:rgba(74,118,255,.24)}
+.call{--all:calc(100vw - 2*var(--pad));--take:7.25rem;display:grid;grid-template-columns:minmax(0,1fr)}.alone_{--take:.5rem}
+.call h2{display:contents;font-weight:800}
+.who{grid-area:1/1;z-index:3;justify-self:start;white-space:nowrap;font-size:min(7.75rem,calc((var(--all) - var(--take))/var(--w,2)));line-height:1.05;margin:-.12em 0 -.62em;padding:.12em .04em .42em;color:#f3f8ff;
+  background:linear-gradient(104deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) 160% 0/260% 100% no-repeat,linear-gradient(180deg,#fff 30%,#dcebff 47%,#8fbaff 60%,#3f82ff 76%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .012em 0 #b9d2ff) drop-shadow(0 .02em 0 #355c9f) drop-shadow(0 .05em .09em rgba(2,6,14,.75))}
+.here{--g:1.25rem;grid-area:1/1;z-index:3;align-self:end;justify-self:end;display:flex;align-items:center;gap:.5625rem;height:2.5rem;padding:0 .8125rem 0 .9375rem;margin-bottom:.75rem;font:700 var(--f3)/1 var(--d);color:#eafff1}
+.here i{position:relative;width:.6875rem;height:.6875rem;border-radius:50%;background:#2fe06a;box-shadow:0 0 .875rem #2fe06a}
+.here i::before,.here i::after{content:'';position:absolute;inset:0;border-radius:50%;background:#2fe06a;opacity:0;animation:here 2.6s ease-out infinite}
+.here i::after{animation-delay:.5s}
+@keyframes here{0%{transform:none;opacity:.55}70%,100%{transform:scale(3.4);opacity:0}}
+.shut .here{color:var(--dim)}.shut .here i{background:#6f7d92;box-shadow:none}.shut .here i::before,.shut .here i::after{display:none}
+.face{grid-area:2/1;z-index:1;position:relative}
+.face .ph{--e:.6875rem;--r:2rem;border-radius:var(--r) var(--r) 0 0;animation:none}
+.face .ph:not(.drawn) .m{filter:brightness(1.36) contrast(.97) saturate(1.04)}
+.face::after{content:'';position:absolute;inset:0;border-radius:2rem 2rem 0 0;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,15,.72),rgba(5,8,15,.2) 18%,transparent 30%),linear-gradient(0deg,rgba(5,8,15,.94) 5%,rgba(5,8,15,.5) 24%,transparent 46%),radial-gradient(70% 70% at 0 66%,rgba(47,107,255,.32),transparent),radial-gradient(40% 46% at 100% 40%,rgba(255,42,42,.13),transparent)}
+.does{grid-area:2/1;z-index:3;align-self:end;justify-self:start;max-width:calc(100% - 9.5rem);padding:0 1.25rem 2.875rem 0;font-size:max(1.5rem,min(3.125rem,calc(var(--all)*.95/var(--v,4)),calc((var(--all) - 10.75rem)/var(--u,2))));line-height:1.12;color:#f3f8ff;text-shadow:0 .06em .24em rgba(2,6,14,.9)}
+.does b{position:relative;display:inline-block;font-weight:800;color:#fff}
+.dash{position:absolute;left:-3%;bottom:-.37em;width:106%;height:.3em;overflow:visible;fill:var(--red);filter:drop-shadow(0 0 .22em rgba(255,42,42,.8))}
+.desk{grid-area:3/1;z-index:4;position:relative;margin:-1.125rem -.5rem 0}
+.desk::before{content:'';position:absolute;z-index:1;inset:0 0 auto;height:1.625rem;clip-path:polygon(2.4% 0,97.6% 0,100% 100%,0 100%);background:linear-gradient(90deg,transparent 8%,rgba(120,176,255,.30) 24%,transparent 46%),linear-gradient(180deg,#0c1220,#223250)}
+.desk::after{content:'';position:absolute;z-index:1;inset:1.625rem 0 auto;height:.5rem;border-radius:0 0 .25rem .25rem;background:linear-gradient(180deg,#dcebff,#6e93cc 22%,#24385c 60%,#0c1424);box-shadow:0 .1875rem 0 #2f8bff,0 .25rem 1.125rem .125rem rgba(47,139,255,.85)}
+.front{position:relative;margin:0 .5rem;top:1.625rem;margin-bottom:1.625rem;padding:1rem 1.125rem .75rem;border-radius:0 0 1.75rem 1.75rem;background:radial-gradient(76% 5rem at 50% .5rem,rgba(47,139,255,.42),transparent),repeating-linear-gradient(90deg,rgba(170,205,255,.05) 0 1px,transparent 1px 1.25rem),linear-gradient(180deg,#0d1728,#070b14);box-shadow:inset 0 0 0 1px rgba(140,190,255,.14),0 34px 60px -30px #000}
+.bare_ .face{min-height:12rem;border-radius:2rem 2rem 0 0;background:radial-gradient(70% 90% at 50% 20%,#1c3767,#0a1120);box-shadow:inset 0 1.500px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(214,236,255,.14)}
+.ask{display:flex;align-items:center;gap:.75rem;padding:.75rem 0}.ask .tx{flex:1}.ask .th{flex:none;width:3.5rem;height:3.5rem;border-radius:1rem;overflow:hidden}
+.ask+.ask{border-top:1px solid rgba(140,190,255,.16)}
+.ask .tx{min-width:0}
+.ask h3{font-weight:800;font-size:var(--f5);line-height:1.25}
+.ask p{font-size:var(--f1);color:var(--dim)}
+.ask .p{font-size:var(--f5);margin-top:.25rem;color:var(--core)}
+.ask.out .tx{opacity:.5}
+.ask .add{width:3.75rem;height:3.75rem}
+.bell{position:absolute;z-index:3;left:.25rem;bottom:calc(100% - 1.875rem);width:9.25rem}
+.bell img{position:relative;width:100%;transform-origin:50% 90%}
+.bell::before{content:'';position:absolute;inset:auto 6% 1%;height:1.375rem;background:radial-gradient(50% 50% at 50% 50%,rgba(2,4,9,.95),rgba(2,4,9,.6) 60%,transparent)}
+.wave{position:absolute;left:50%;top:48%}
+.wave i{position:absolute;width:9rem;height:9rem;margin:-4.5rem;border-radius:50%;border:2px solid rgba(190,218,255,.9);opacity:0}
+.rung img{animation:rung .62s cubic-bezier(.3,.6,.4,1)}
+.rung .wave i{animation:wave 1.05s cubic-bezier(.15,.7,.35,1)}
+.rung .wave i:nth-child(2){animation-delay:.13s}.rung .wave i:nth-child(3){animation-delay:.26s}
+@keyframes rung{0%{transform:none}10%{transform:translateY(2.5%) scale(1.03,.95)}24%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}56%{transform:rotate(-3deg)}74%{transform:rotate(1.6deg)}100%{transform:none}}
+@keyframes wave{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.75);opacity:0}}
+/* coming in: the name rises, the light goes over it, the bell lands on the counter, the red line is drawn */
+.call .who,.call .here,.call .does,.call .bell img{transition:transform .8s var(--out),opacity .5s}
+.call .dash{clip-path:inset(-60% 0 -60% 100%);transition:clip-path .7s .95s cubic-bezier(.6,0,.2,1)}
+.call.opened .dash{clip-path:inset(-60% -4% -60% -4%)}
+.call.opened .who{animation:sheen 1.5s .35s cubic-bezier(.4,0,.2,1) both}
+@keyframes sheen{from{background-position:160% 0,0 0}to{background-position:-70% 0,0 0}}
+.call:not(.opened) .who{transform:translateY(.36em);opacity:0}
+.call:not(.opened) .here{transform:scale(.6);opacity:0}
+.call:not(.opened) .does{transform:translateY(1.25rem);opacity:0}
+.call:not(.opened) .bell img{transform:translateY(-3.5rem);opacity:0}
+.call .here{transition-delay:.28s;transition-timing-function:var(--pop)}.call .does{transition-delay:.4s}.call .bell img{transition-delay:.55s;transition-timing-function:cubic-bezier(.3,1.5,.6,1)}
+@media (min-width:600px),(min-width:520px) and (min-aspect-ratio:11/10){
+  .call{--all:calc(min(100vw,73.75rem) - 2*var(--pad));--wide:min(25rem,calc(62*var(--h)),calc(var(--all)*.46));--bell:min(11.5rem,calc(var(--wide)*.46));grid-template-columns:var(--wide) minmax(0,1fr)}
+  .face{grid-area:1/1;min-height:var(--wide)}
+  .face .shot,.face .ph{height:100%;aspect-ratio:auto}
+  .face::after{background:linear-gradient(0deg,rgba(5,8,15,.85) 4%,transparent 30%),radial-gradient(70% 70% at 0 66%,rgba(47,107,255,.34),transparent),radial-gradient(40% 46% at 100% 40%,rgba(255,42,42,.13),transparent)}
+  .call h2{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;grid-area:1/2;z-index:3;min-width:0;margin-inline-start:-4.5rem;padding-bottom:2.75rem}
+  .who{order:2;font-size:min(calc(var(--wide)*.54),calc((var(--all) - var(--wide) + 3.5rem)/var(--w,2)));margin:-.12em 0 -.24em}
+  .here{order:1;align-self:flex-start;margin:0 5.25rem .25rem 0}
+  .does{order:3;align-self:flex-start;max-width:none;padding:0 5.25rem 0 0;font-size:max(1.5rem,min(4rem,calc(var(--wide)*.2),calc((var(--all) - var(--wide) - var(--bell) - 3.5rem)/var(--v,4))))}
+  .desk{grid-area:2/1/3/3}
+  .bell{left:1.5rem;width:var(--bell)}
+  .front{padding-inline:2rem}
+  .brief_ h2{justify-content:center}
+  .bare_{--wide:min(19rem,calc(50*var(--h)))}.bare_ .face{display:none}.bare_ h2{grid-area:1/1/2/3;margin-inline-start:0;min-height:12rem}.bare_ .here{margin-right:.25rem}.bare_ .does{padding-right:.25rem}
+}
 </style>
 </head>
 <body>
@@ -816,7 +886,7 @@ const simple = s => (s || '').toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[
 // a space means "and", a line means "or"
 const says = (t, words) => words.split(' ').every(w => w.split('|').some(x => t.includes(x)));
 const PLACE = [['ارا|اركيل|شيشه|معسل كيل|شيش|معسل', 'hookah'], ['شيك', 'shake'], ['موكتيل|كوكتيل|موهيتو', 'mock'], ['عصير|عصاير|طبيع', 'juice'], ['لاتيه', 'latte'], ['ساخن|حار|قهوه|جاي|شاي|كوفي', 'hot'], ['جبس|شبس|سناك|اندومي', 'chips'], ['لبلبي|شورب', 'pot'],
-  ['بارد|مشروب|غازي|ثلاج', 'cold'], ['حلو|حلا|كيك|دونات', 'sweet'], ['اكل|وجب|بركر|بيتزا|ساندويج|سندويج|مشاوي|معجنات', 'food']];
+  ['بارد|مشروب|غازي|ثلاج', 'cold'], ['حلو|حلا|كيك|دونات', 'sweet'], ['اكل|وجب|بركر|بيتزا|ساندويج|سندويج|مشاوي|معجنات', 'food'], ['موجود|حاضر', 'call']];
 const placeKind = new Map();
 function kindOf(c) { if (!c) return null; if (!placeKind.has(c.name)) placeKind.set(c.name, PLACE.find(p => says(simple(c.name), p[0]))?.[1] || null); return placeKind.get(c.name); }
 const BUR = 'بركر|برجر', FRI = 'فنكر|فنجر|بطاط|فرايز', COLA = 'ببسي|بيبسي|كولا|كوكا';
@@ -833,6 +903,7 @@ const DRAWN = {
   latte: [['كراميل', 'latcar'], ['شادو', 'latsha'], ['', 'latvan']],
   chips: [['نودلز|اندومي', 'noodles'], ['دوريت|ناجو', 'tort'], ['جيتو|حار', 'hot'], ['', 'lays']],
   pot: [['', 'lablabi']],
+  call: [['', 'bell']],
 };
 const drawn = new Map();
 artOf = i => {
@@ -910,6 +981,24 @@ function rows(one, many, n, w, each = i => [i]) {
   for (let k = 0; k < rest.length || longs.length; k += step) out.push(...rest.slice(k, k + step).map(i => cell(...each(i))), ...longs.splice(0, pair));
   return h('div', {class: 'grate'}, out);
 }
+// a section that is somebody who comes when called: «… موجود …». first the name, then the sign that he is there, then what he does
+const WHO = /^(.+?)\s+(موجود[هة]?|حاضر[هة]?)(?:\s+(.+))?$/;
+const whoIs = c => { const m = c.name.trim().match(WHO); return m ? {who: m[1], here: m[2], does: m[3] || ''} : {who: c.name.trim(), here: '', does: ''}; };
+// how wide a word is, in parts of its size: so that every name fills its place and none sticks out
+const inkOf = t => { const x = inkOf.x || (inkOf.x = document.createElement('canvas').getContext('2d')); x.font = '800 100px Changa, sans-serif'; return Math.max(.5, x.measureText(t).width / 100).toFixed(2); };
+// the sound of a bell on a counter, made on the spot, soft, and only when somebody presses it
+let air = null;
+function ding() {
+  try {
+    air = air || new (window.AudioContext || window.webkitAudioContext)(); air.resume?.();
+    const t = air.currentTime + .01, all = air.createGain(); all.gain.value = .15; all.connect(air.destination);
+    for (const [tone, loud, long] of [[2180, 1, 1.5], [2191, .5, 1.3], [5410, .4, .5], [8930, .15, .2]]) {
+      const o = air.createOscillator(), g = air.createGain(); o.frequency.value = tone;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(loud, t + .002); g.gain.exponentialRampToValueAtTime(.0001, t + long);
+      o.connect(g); g.connect(all); o.start(t); o.stop(t + long + .05);
+    }
+  } catch {}
+}
 const SCENE = {
   food: items => {
     const sets = bySize(items);
@@ -922,6 +1011,21 @@ const SCENE = {
   juice: items => h('div', {class: 'sc case stall'}, h('div', {class: 'awn'}), shelves(items)),
   cold: items => h('div', {class: 'box sc'}, h('div', {class: 'cave'}, shelves(items)), h('div', {class: 'mist'}), h('div', {class: 'door glass'}, h('i', {class: 'sweep'}), h('i', {class: 'h'}), eyesSvg(''))),
   chips: items => h('div', {class: 'sc vend'}, h('div', {class: 'top_'}, eyesSvg('')), h('div', {class: 'win_'}, h('div', {class: 'slots'}, items.map((i, k) => { const t = tile(i); $('.fr', t).append(h('i', {class: 'coil'})); t.prepend(h('span', {class: 'code'}, 'ABCDEFGH'[k / 2 | 0] + (k % 2 + 1))); return t; }))), h('div', {class: 'flap'})),
+  call: (items, c) => {
+    const {who, here, does} = whoIs(c), seen = items.find(i => i.photo), p = seen ? photo(seen, 800) : null, words = does.split(/\s+/).filter(Boolean), last = words.pop();
+    const first = items.find(i => !i.off) || items[0], pic = h('img', {alt: '', draggable: 'false'}); artTo(pic, 'bell');
+    const line = svg('<path d="M196 7C150 1 74 2 5 13c-4 1-5 5-1 5C60 11 130 8 193 12c5 0 6-4 3-5z"/>', '0 0 200 20', 'dash'); line.setAttribute('preserveAspectRatio', 'none');
+    // pressing the bell calls him once; after that it only rings, the counter beside it takes more or takes him back
+    const ring = loud => { bell.classList.remove('rung'); void bell.offsetWidth; bell.classList.add('rung'); if (loud) { ding(); buzz(18); } };
+    const bell = h('button', {class: 'bell', type: 'button', 'aria-label': first.name, onclick: () => { ring(true); if (first.off) toast('خلص اليوم'); else if (!qty(first.id)) change({id: first.id, no: []}, 1, p && $('.m', p)); }}, h('span', {class: 'wave'}, bits(3)), pic);
+    const box = h('div', {class: 'sc call' + (within(D.shop.open, D.shop.close) ? '' : ' shut') + (here ? '' : ' alone_') + (last ? '' : ' brief_') + (seen ? '' : ' bare_')},
+      h('h2', {}, h('span', {class: 'who'}, who), here ? [' ', h('span', {class: 'here glass'}, h('i'), here)] : null, last ? [' ', h('span', {class: 'does'}, words.map(w => [h('span', {}, w), ' ']), h('b', {}, last, line))] : null),
+      h('div', {class: 'face'}, seen ? shot(seen, p) : null),
+      h('div', {class: 'desk', onclick: e => e.target.closest('.add') && ring(true)}, bell, h('div', {class: 'front'}, items.map(i => h('article', {class: 'ask' + (i.off ? ' out' : '')}, i.photo && i !== seen ? thumb(i, 200) : null, h('div', {class: 'tx'}, h('h3', {}, i.name), i.note ? h('p', {}, i.note) : null, price(i.price)), buyItem(i, p))))));
+    const fit = () => { box.style.setProperty('--w', inkOf(who)); box.style.setProperty('--v', inkOf(does || ' ')); box.style.setProperty('--u', Math.max(...(does || ' ').split(/\s+/).map(inkOf))); };
+    fit(); document.fonts?.load?.('800 100px Changa', c.name).then(fit, () => {}); // once more when the font is there, however slow the internet is
+    return box;
+  },
   latte: items => h('div', {class: 'sc lat'}, items.map(i => cell(i))),
   pot: items => h('div', {class: 'sc pot' + (items.length > 1 ? ' two_' : '')}, items.map(i => cell(i, steam()))),
   hookah: items => {
@@ -1183,10 +1287,10 @@ function section(c) {
   };
   if (place) {
     const hands = at === 'food' && items.some(i => i.hand);
-    const draw = () => { forget(body); body.replaceChildren(place(oneHand && hands ? items.filter(i => i.hand) : items)); watch(body); };
+    const draw = () => { forget(body); body.replaceChildren(place(oneHand && hands ? items.filter(i => i.hand) : items, c)); watch(body); };
     if (hands) handy(draw);
     redraw.push(draw); draw();
-    return h('section', {class: 'sec s-' + at, id: c.id, 'data-c': c.id}, head, body);
+    return h('section', {class: 'sec s-' + at, id: c.id, 'data-c': c.id}, at === 'call' ? null : head, body); // a caller's place holds the title itself
   }
   const look = ['fridge', 'rows'].includes(c.look) ? c.look : 'big', hands = look === 'big' && !redraw.length && items.some(i => i.hand);
   const draw = () => {
@@ -1223,7 +1327,7 @@ function tile(i) {
 /* ---------- the Shadow picks ---------- */
 let budget = 10000, picked = null;
 // what a section is for: something to eat, to drink, or sweet. a section with an unknown name goes by its look
-const ROLE = {food: 'eat', pot: 'eat', cold: 'drink', shake: 'drink', mock: 'drink', juice: 'drink', hot: 'drink', latte: 'drink', sweet: 'sweet', chips: '', hookah: ''};
+const ROLE = {food: 'eat', pot: 'eat', cold: 'drink', shake: 'drink', mock: 'drink', juice: 'drink', hot: 'drink', latte: 'drink', sweet: 'sweet', chips: '', hookah: '', call: ''};
 const roleOf = c => c ? kindOf(c) ? ROLE[kindOf(c)] : c.look === 'big' ? 'eat' : 'drink' : '';
 const kind = r => D.items.filter(i => !i.off && hasPic(i) && roleOf(D.cats.find(c => c.id === i.cat)) === r);
 const mains = () => kind('eat'), drinks = () => kind('drink');
@@ -1237,7 +1341,7 @@ function drawPick() {
     if (!all.length) { got.textContent = 'ما لگيت شي بهالمبلغ، زيده شوية'; return; }
     const top = Math.max(...all.map(x => x[1])), good = all.filter(x => x[1] >= top - 1500 && (!picked || String(x[0].map(i => i?.id)) !== String(picked[0].map(i => i?.id))));
     picked = (good.length ? good : all)[Math.random() * (good.length || all.length) | 0];
-    const pool = D.items.filter(i => !i.off && hasPic(i)); let left = 3;
+    const pool = D.items.filter(i => !i.off && hasPic(i) && kindOf(D.cats.find(c => c.id === i.cat)) !== 'call'); let left = 3;
     acts.replaceChildren(); got.textContent = '';
     wins.forEach((w, n) => {
       const reel = w.firstChild, i = picked[0][n], turn = [reel.lastChild.cloneNode(true)];
@@ -1320,13 +1424,13 @@ function drawDock() {
   const cats = D.cats.filter(c => D.items.some(i => i.cat === c.id));
   now = spot = null;
   for (const c of cats) { const i = D.items.find(i => i.cat === c.id && !i.off && hasPic(i)); if (i?.photo) new Image().src = picOf(i, 180); }
-  $('#dock').replaceChildren(h('div', {class: 'nav glass'}, h('div', {class: 'cats'}, h('span', {class: 'coin'}, h('span', {class: 'w'})), cats.map(c => h('button', {type: 'button', 'data-c': c.id, onclick: () => go(c.id)}, whole(c))))),
+  $('#dock').replaceChildren(h('div', {class: 'nav glass'}, h('div', {class: 'cats'}, h('span', {class: 'coin'}, h('span', {class: 'w'})), cats.map(c => h('button', {type: 'button', 'data-c': c.id, onclick: () => go(c.id)}, kindOf(c) === 'call' ? whoIs(c).who : whole(c))))),
     h('button', {class: 'tray', id: 'tray', type: 'button', 'aria-label': 'شوف طلبك', onclick: openOrder}, h('span', {class: 'c', id: 'cnt'}), h('span', {class: 's'}, 'طلبك', h('span', {class: 'num', id: 'sum'}))));
   new ResizeObserver(() => now && mark(now, true)).observe($('.cats'));
 }
 function go(id) {
   const e = document.getElementById(id); if (!e) return;
-  const y = $('h2', e).getBoundingClientRect().top + scrollY - innerHeight * .035, far = Math.abs(y - scrollY) > innerHeight * 3.500;
+  const y = ($('.call', e) || $('h2', e)).getBoundingClientRect().top + scrollY - innerHeight * .035, far = Math.abs(y - scrollY) > innerHeight * 3.500;
   if (far) scrollTo(0, y - Math.sign(y - scrollY) * innerHeight * 1.200);
   scrollTo({top: y, behavior: calm ? 'auto' : 'smooth'});
 }
